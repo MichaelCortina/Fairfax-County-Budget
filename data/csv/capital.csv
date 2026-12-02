@@ -1,0 +1,211 @@
+fiscal_year,view,category,amount_usd
+2018,Summary,Total capital program,771368771
+2018,Summary,Debt service,341373647
+2018,Summary,Capital expenditures,429995124
+2018,Projects,School construction,179189347
+2018,Projects,Wastewater (sewers),69339663
+2018,Projects,Stormwater,48577294
+2018,Projects,Transportation (C&I tax),53932085
+2018,Projects,Metro construction,30000000
+2018,Projects,Affordable housing,17627927
+2018,Projects,"Commitments, contributions & facility maintenance",12925923
+2018,Projects,Paydown projects,6515953
+2018,Projects,NOVA Parks contribution (bonds),3000000
+2018,Projects,Other projects,8886932
+2018,Sources,General obligation bonds,188000000
+2018,Sources,Sewer revenue,69339663
+2018,Sources,Stormwater service district,48577294
+2018,Sources,Commercial & industrial tax,53932085
+2018,Sources,Affordable housing real estate tax,17627927
+2018,Sources,General Fund,19441876
+2018,Sources,Other sources,33076279
+2018,Bond detail,School construction bonds,155000000
+2019,Summary,Total capital program,803577185
+2019,Summary,Debt service,349973431
+2019,Summary,Capital expenditures,453603754
+2019,Projects,School construction,204828018
+2019,Projects,Wastewater (sewers),70000000
+2019,Projects,Stormwater,54672620
+2019,Projects,Transportation (C&I tax),54076686
+2019,Projects,Metro construction,30000000
+2019,Projects,Affordable housing,18000000
+2019,Projects,"Commitments, contributions & facility maintenance",11871476
+2019,Projects,Paydown projects,4890000
+2019,Projects,NOVA Parks contribution (bonds),3000000
+2019,Projects,Other projects,2264954
+2019,Sources,General obligation bonds,213000000
+2019,Sources,Sewer revenue,70000000
+2019,Sources,Stormwater service district,54672620
+2019,Sources,Commercial & industrial tax,54076686
+2019,Sources,Affordable housing real estate tax,18000000
+2019,Sources,General Fund,16761476
+2019,Sources,Other sources,27092972
+2019,Bond detail,School construction bonds,180000000
+2020,Summary,Total capital program,905742370
+2020,Summary,Debt service,337211783
+2020,Summary,Capital expenditures,568530587
+2020,Projects,School construction,202818308
+2020,Projects,Wastewater (sewers),196500000
+2020,Projects,Stormwater,56382403
+2020,Projects,Transportation (C&I tax),45186920
+2020,Projects,Metro construction,25000000
+2020,Projects,Affordable housing,18400000
+2020,Projects,"Commitments, contributions & facility maintenance",12353691
+2020,Projects,Paydown projects,5790000
+2020,Projects,NOVA Parks contribution (bonds),3000000
+2020,Projects,Other projects,3099265
+2020,Sources,General obligation bonds,208000000
+2020,Sources,Sewer revenue,196500000
+2020,Sources,Stormwater service district,56382403
+2020,Sources,Commercial & industrial tax,45186920
+2020,Sources,Affordable housing real estate tax,18400000
+2020,Sources,General Fund,18143691
+2020,Sources,Other sources,25917573
+2020,Bond detail,School construction bonds,180000000
+2021,Summary,Total capital program,997392426
+2021,Summary,Debt service,336676960
+2021,Summary,Capital expenditures,660715466
+2021,Projects,School construction,203770390
+2021,Projects,Wastewater (sewers),255727825
+2021,Projects,Stormwater,59198891
+2021,Projects,Transportation (C&I tax),49564533
+2021,Projects,Metro construction,38000000
+2021,Projects,Affordable housing,19247000
+2021,Projects,"Commitments, contributions & facility maintenance",12283045
+2021,Projects,Paydown projects,5790000
+2021,Projects,NOVA Parks contribution (bonds),3000000
+2021,Projects,Other projects,14133782
+2021,Sources,General obligation bonds,221000000
+2021,Sources,Sewer revenue,255727825
+2021,Sources,Stormwater service district,59198891
+2021,Sources,Commercial & industrial tax,49564533
+2021,Sources,Affordable housing real estate tax,19247000
+2021,Sources,General Fund,18073045
+2021,Sources,Other sources,37904172
+2021,Bond detail,School construction bonds,180000000
+2022,Summary,Total capital program,858659962
+2022,Summary,Debt service,335713873
+2022,Summary,Capital expenditures,522946089
+2022,Projects,School construction,203976143
+2022,Projects,Wastewater (sewers),86000000
+2022,Projects,Stormwater,61600414
+2022,Projects,Transportation (C&I tax),57918296
+2022,Projects,Metro construction,42000000
+2022,Projects,Affordable housing,19670000
+2022,Projects,"Commitments, contributions & facility maintenance",13188045
+2022,Projects,Paydown projects,5490000
+2022,Projects,NOVA Parks contribution (bonds),3000000
+2022,Projects,Other projects,30103191
+2022,Sources,General obligation bonds,225000000
+2022,Sources,Sewer revenue,86000000
+2022,Sources,Stormwater service district,61600414
+2022,Sources,Commercial & industrial tax,57918296
+2022,Sources,Affordable housing real estate tax,19670000
+2022,Sources,General Fund,18678045
+2022,Sources,Other sources,54079334
+2022,Bond detail,School construction bonds,180000000
+2023,Summary,Total capital program,885849408
+2023,Summary,Debt service,340052647
+2023,Summary,Capital expenditures,545796761
+2023,Projects,School construction,203814043
+2023,Projects,Wastewater (sewers),89000000
+2023,Projects,Stormwater,65879740
+2023,Projects,Transportation (C&I tax),61275204
+2023,Projects,Metro construction,42000000
+2023,Projects,Affordable housing,35386000
+2023,Projects,"Commitments, contributions & facility maintenance",18438773
+2023,Projects,Paydown projects,7057000
+2023,Projects,NOVA Parks contribution (bonds),3000000
+2023,Projects,Other projects,19946001
+2023,Sources,General obligation bonds,225000000
+2023,Sources,Sewer revenue,89000000
+2023,Sources,Stormwater service district,65879740
+2023,Sources,Commercial & industrial tax,61275204
+2023,Sources,Affordable housing real estate tax,35386000
+2023,Sources,General Fund,25495773
+2023,Sources,Other sources,43760044
+2023,Bond detail,School construction bonds,180000000
+2024,Summary,Total capital program,1139899593
+2024,Summary,Debt service,344211866
+2024,Summary,Capital expenditures,795687727
+2024,Projects,School construction,232570043
+2024,Projects,Wastewater (sewers),300000000
+2024,Projects,Stormwater,69942607
+2024,Projects,Transportation (C&I tax),59411934
+2024,Projects,Metro construction,43000000
+2024,Projects,Affordable housing,37062736
+2024,Projects,"Commitments, contributions & facility maintenance",19477615
+2024,Projects,Paydown projects,7057000
+2024,Projects,NOVA Parks contribution (bonds),3000000
+2024,Projects,Other projects,24165792
+2024,Sources,General obligation bonds,251000000
+2024,Sources,Sewer revenue,300000000
+2024,Sources,Stormwater service district,69942607
+2024,Sources,Commercial & industrial tax,59411934
+2024,Sources,Affordable housing real estate tax,37062736
+2024,Sources,General Fund,26534615
+2024,Sources,Other sources,51735835
+2024,Bond detail,School construction bonds,205000000
+2025,Summary,Total capital program,1027498179
+2025,Summary,Debt service,364903981
+2025,Summary,Capital expenditures,662594198
+2025,Projects,School construction,259570043
+2025,Projects,Wastewater (sewers),95000000
+2025,Projects,Stormwater,71846860
+2025,Projects,Transportation (C&I tax),51580109
+2025,Projects,Metro construction,44000000
+2025,Projects,Affordable housing,38118750
+2025,Projects,"Commitments, contributions & facility maintenance",23355700
+2025,Projects,Paydown projects,9102000
+2025,Projects,NOVA Parks contribution (bonds),0
+2025,Projects,Other projects,70020736
+2025,Sources,General obligation bonds,274000000
+2025,Sources,Sewer revenue,95000000
+2025,Sources,Stormwater service district,71846860
+2025,Sources,Commercial & industrial tax,51580109
+2025,Sources,Affordable housing real estate tax,38118750
+2025,Sources,General Fund,32457700
+2025,Sources,Other sources,99590779
+2025,Bond detail,School construction bonds,230000000
+2026,Summary,Total capital program,1260274942
+2026,Summary,Debt service,380281017
+2026,Summary,Capital expenditures,879993925
+2026,Projects,School construction,262846013
+2026,Projects,Wastewater (sewers),328500000
+2026,Projects,Stormwater,77287769
+2026,Projects,Transportation (C&I tax),52133274
+2026,Projects,Metro construction,45500000
+2026,Projects,Affordable housing,48641801
+2026,Projects,"Commitments, contributions & facility maintenance",23155700
+2026,Projects,Paydown projects,8852000
+2026,Projects,NOVA Parks contribution (bonds),0
+2026,Projects,Other projects,33077368
+2026,Sources,General obligation bonds,275500000
+2026,Sources,Sewer revenue,328500000
+2026,Sources,Stormwater service district,77287769
+2026,Sources,Commercial & industrial tax,52133274
+2026,Sources,Affordable housing real estate tax,48641801
+2026,Sources,General Fund,32007700
+2026,Sources,Other sources,65923381
+2026,Bond detail,School construction bonds,230000000
+2027,Summary,Total capital program,1065816124
+2027,Summary,Debt service,398954618
+2027,Summary,Capital expenditures,666861506
+2027,Projects,School construction,267301679
+2027,Projects,Wastewater (sewers),80000000
+2027,Projects,Stormwater,78519185
+2027,Projects,Transportation (C&I tax),49517553
+2027,Projects,Metro construction,43700000
+2027,Projects,Affordable housing,58617557
+2027,Projects,"Commitments, contributions & facility maintenance",22262005
+2027,Projects,Paydown projects,17571495
+2027,Projects,NOVA Parks contribution (bonds),0
+2027,Projects,Other projects,49372032
+2027,Sources,General obligation bonds,273700000
+2027,Sources,Sewer revenue,80000000
+2027,Sources,Stormwater service district,78519185
+2027,Sources,Commercial & industrial tax,49517553
+2027,Sources,Affordable housing real estate tax,58617557
+2027,Sources,General Fund,39833500
+2027,Sources,Other sources,86673711
+2027,Bond detail,School construction bonds,230000000

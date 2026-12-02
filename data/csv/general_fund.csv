@@ -1,0 +1,347 @@
+fiscal_year,flow,level,category,parent,amount_usd,category_scheme
+2018,Receipts,Category,Real Estate Taxes,,2649504731,Revenue sources
+2018,Receipts,Category,Personal Property Taxes,,611766244,Revenue sources
+2018,Receipts,Category,Local Taxes,,515390893,Revenue sources
+2018,Receipts,Category,Revenue from the Commonwealth,,99196374,Revenue sources
+2018,Receipts,Category,Revenue from the Federal Government,,32175146,Revenue sources
+2018,Receipts,Category,Charges for Services,,81370947,Revenue sources
+2018,Receipts,Category,Revenue from the Use of Money and Property,,32280345,Revenue sources
+2018,Receipts,Category,"Permits, Fees & Regulatory Licenses",,50891047,Revenue sources
+2018,Receipts,Category,Fines and Forfeitures,,11684270,Revenue sources
+2018,Receipts,Category,Other Revenue,,16480180,Revenue sources
+2018,Disbursements,Category,Schools,,2169150553,FY 2018-2020 program areas
+2018,Disbursements,Category,Public Safety,,488365815,FY 2018-2020 program areas
+2018,Disbursements,Category,Health and Welfare,,449890515,FY 2018-2020 program areas
+2018,Disbursements,Category,Nondepartmental,,374280517,FY 2018-2020 program areas
+2018,Disbursements,Category,Transfers,,148162740,FY 2018-2020 program areas
+2018,Disbursements,Category,Central Services,,78816921,FY 2018-2020 program areas
+2018,Disbursements,Category,County Debt,,146035225,FY 2018-2020 program areas
+2018,Disbursements,Category,Public Works,,77253623,FY 2018-2020 program areas
+2018,Disbursements,Category,Parks and Libraries,,53049557,FY 2018-2020 program areas
+2018,Disbursements,Category,Community Development,,51314773,FY 2018-2020 program areas
+2018,Disbursements,Category,Judicial Administration,,38900021,FY 2018-2020 program areas
+2018,Disbursements,Category,Legislative-Executive Functions,,31401904,FY 2018-2020 program areas
+2018,Disbursements,Detail,School operating transfer,Schools,1966900000,
+2018,Disbursements,Detail,School debt service,Schools,189100000,
+2018,Disbursements,Detail,School construction (capital),Schools,13100000,
+2018,Receipts,Detail,Local sales tax,Local Taxes,183300000,
+2018,Receipts,Detail,BPOL tax,Local Taxes,161000000,
+2018,Receipts,Detail,Consumer utility taxes,Local Taxes,44900000,
+2018,Receipts,Detail,Other local taxes,Local Taxes,126200000,
+2018,Disbursements,Detail,Police,Public Safety,192700000,
+2018,Disbursements,Detail,Fire and Rescue,Public Safety,203000000,
+2018,Disbursements,Detail,Sheriff (public safety portion),Public Safety,49300000,
+2018,Disbursements,Detail,Other public safety,Public Safety,43400000,
+2019,Receipts,Category,Real Estate Taxes,,2790371574,Revenue sources
+2019,Receipts,Category,Personal Property Taxes,,623280032,Revenue sources
+2019,Receipts,Category,Local Taxes,,521305877,Revenue sources
+2019,Receipts,Category,Revenue from the Commonwealth,,98151175,Revenue sources
+2019,Receipts,Category,Revenue from the Federal Government,,35682621,Revenue sources
+2019,Receipts,Category,Charges for Services,,81868225,Revenue sources
+2019,Receipts,Category,Revenue from the Use of Money and Property,,49159119,Revenue sources
+2019,Receipts,Category,"Permits, Fees & Regulatory Licenses",,53009977,Revenue sources
+2019,Receipts,Category,Fines and Forfeitures,,12178536,Revenue sources
+2019,Receipts,Category,Other Revenue,,16636952,Revenue sources
+2019,Disbursements,Category,Schools,,2260640240,FY 2018-2020 program areas
+2019,Disbursements,Category,Public Safety,,510383677,FY 2018-2020 program areas
+2019,Disbursements,Category,Health and Welfare,,465581474,FY 2018-2020 program areas
+2019,Disbursements,Category,Nondepartmental,,393283870,FY 2018-2020 program areas
+2019,Disbursements,Category,Transfers,,155466698,FY 2018-2020 program areas
+2019,Disbursements,Category,Central Services,,85125804,FY 2018-2020 program areas
+2019,Disbursements,Category,County Debt,,149052944,FY 2018-2020 program areas
+2019,Disbursements,Category,Public Works,,78841337,FY 2018-2020 program areas
+2019,Disbursements,Category,Parks and Libraries,,55954588,FY 2018-2020 program areas
+2019,Disbursements,Category,Community Development,,53702586,FY 2018-2020 program areas
+2019,Disbursements,Category,Judicial Administration,,40056192,FY 2018-2020 program areas
+2019,Disbursements,Category,Legislative-Executive Functions,,32826232,FY 2018-2020 program areas
+2019,Disbursements,Detail,School operating transfer,Schools,2051700000,
+2019,Disbursements,Detail,School debt service,Schools,193400000,
+2019,Disbursements,Detail,School construction (capital),Schools,15600000,
+2019,Receipts,Detail,Local sales tax,Local Taxes,185700000,
+2019,Receipts,Detail,BPOL tax,Local Taxes,160100000,
+2019,Receipts,Detail,Consumer utility taxes,Local Taxes,45500000,
+2019,Receipts,Detail,Other local taxes,Local Taxes,130000000,
+2019,Disbursements,Detail,Police,Public Safety,203500000,
+2019,Disbursements,Detail,Fire and Rescue,Public Safety,209400000,
+2019,Disbursements,Detail,Sheriff (public safety portion),Public Safety,50800000,
+2019,Disbursements,Detail,Other public safety,Public Safety,46700000,
+2020,Receipts,Category,Real Estate Taxes,,2890593420,Revenue sources
+2020,Receipts,Category,Personal Property Taxes,,640494857,Revenue sources
+2020,Receipts,Category,Local Taxes,,537425572,Revenue sources
+2020,Receipts,Category,Revenue from the Commonwealth,,100668674,Revenue sources
+2020,Receipts,Category,Revenue from the Federal Government,,39350986,Revenue sources
+2020,Receipts,Category,Charges for Services,,83305683,Revenue sources
+2020,Receipts,Category,Revenue from the Use of Money and Property,,82283249,Revenue sources
+2020,Receipts,Category,"Permits, Fees & Regulatory Licenses",,53559013,Revenue sources
+2020,Receipts,Category,Fines and Forfeitures,,12583545,Revenue sources
+2020,Receipts,Category,Other Revenue,,16934540,Revenue sources
+2020,Disbursements,Category,Schools,,2347098879,FY 2018-2020 program areas
+2020,Disbursements,Category,Public Safety,,535631372,FY 2018-2020 program areas
+2020,Disbursements,Category,Health and Welfare,,493916984,FY 2018-2020 program areas
+2020,Disbursements,Category,Nondepartmental,,406110045,FY 2018-2020 program areas
+2020,Disbursements,Category,Transfers,,174578432,FY 2018-2020 program areas
+2020,Disbursements,Category,Central Services,,89839389,FY 2018-2020 program areas
+2020,Disbursements,Category,County Debt,,131759616,FY 2018-2020 program areas
+2020,Disbursements,Category,Public Works,,78968936,FY 2018-2020 program areas
+2020,Disbursements,Category,Parks and Libraries,,58047466,FY 2018-2020 program areas
+2020,Disbursements,Category,Community Development,,58176060,FY 2018-2020 program areas
+2020,Disbursements,Category,Judicial Administration,,41791299,FY 2018-2020 program areas
+2020,Disbursements,Category,Legislative-Executive Functions,,33511083,FY 2018-2020 program areas
+2020,Disbursements,Detail,School operating transfer,Schools,2136000000,
+2020,Disbursements,Detail,School debt service,Schools,198000000,
+2020,Disbursements,Detail,School construction (capital),Schools,13100000,
+2020,Receipts,Detail,Local sales tax,Local Taxes,193200000,
+2020,Receipts,Detail,BPOL tax,Local Taxes,173400000,
+2020,Receipts,Detail,Consumer utility taxes,Local Taxes,45500000,
+2020,Receipts,Detail,Other local taxes,Local Taxes,125300000,
+2020,Disbursements,Detail,Police,Public Safety,215400000,
+2020,Disbursements,Detail,Fire and Rescue,Public Safety,219000000,
+2020,Disbursements,Detail,Sheriff (public safety portion),Public Safety,52500000,
+2020,Disbursements,Detail,Other public safety,Public Safety,48700000,
+2021,Receipts,Category,Real Estate Taxes,,3002075466,Revenue sources
+2021,Receipts,Category,Personal Property Taxes,,639338332,Revenue sources
+2021,Receipts,Category,Local Taxes,,489100905,Revenue sources
+2021,Receipts,Category,Revenue from the Commonwealth,,101398978,Revenue sources
+2021,Receipts,Category,Revenue from the Federal Government,,40235797,Revenue sources
+2021,Receipts,Category,Charges for Services,,83119246,Revenue sources
+2021,Receipts,Category,Revenue from the Use of Money and Property,,24257799,Revenue sources
+2021,Receipts,Category,"Permits, Fees & Regulatory Licenses",,49642908,Revenue sources
+2021,Receipts,Category,Fines and Forfeitures,,11795664,Revenue sources
+2021,Receipts,Category,Other Revenue,,16234444,Revenue sources
+2021,Disbursements,Category,Schools,,2354604544,FY 2021-2027 program areas
+2021,Disbursements,Category,Public Safety,,535709328,FY 2021-2027 program areas
+2021,Disbursements,Category,Health and Welfare,,496313064,FY 2021-2027 program areas
+2021,Disbursements,Category,Nondepartmental (Fringe Benefits),,415895158,FY 2021-2027 program areas
+2021,Disbursements,Category,Community Development & Transportation,,159111200,FY 2021-2027 program areas
+2021,Disbursements,Category,Central Services,,118909342,FY 2021-2027 program areas
+2021,Disbursements,Category,County Debt,,131040472,FY 2021-2027 program areas
+2021,Disbursements,Category,Public Works,,79689075,FY 2021-2027 program areas
+2021,Disbursements,Category,Parks and Libraries,,57746666,FY 2021-2027 program areas
+2021,Disbursements,Category,Judicial Administration,,43325535,FY 2021-2027 program areas
+2021,Disbursements,Category,Legislative-Executive,,34301327,FY 2021-2027 program areas
+2021,Disbursements,Category,Capital,,18989660,FY 2021-2027 program areas
+2021,Disbursements,Category,Contributories/Grants,,18939403,FY 2021-2027 program areas
+2021,Disbursements,Category,Reserves,,8263008,FY 2021-2027 program areas
+2021,Disbursements,Detail,School operating transfer,Schools,2143300000,
+2021,Disbursements,Detail,School debt service,Schools,198200000,
+2021,Disbursements,Detail,School construction (capital),Schools,13100000,
+2021,Receipts,Detail,Local sales tax,Local Taxes,171000000,
+2021,Receipts,Detail,BPOL tax,Local Taxes,154900000,
+2021,Receipts,Detail,Consumer utility taxes,Local Taxes,45600000,
+2021,Receipts,Detail,Other local taxes,Local Taxes,117500000,
+2021,Disbursements,Detail,Police,Public Safety,214800000,
+2021,Disbursements,Detail,Fire and Rescue,Public Safety,219000000,
+2021,Disbursements,Detail,Sheriff (public safety portion),Public Safety,52200000,
+2021,Disbursements,Detail,Other public safety,Public Safety,49700000,
+2022,Receipts,Category,Real Estate Taxes,,3047959917,Revenue sources
+2022,Receipts,Category,Personal Property Taxes,,654120443,Revenue sources
+2022,Receipts,Category,Local Taxes,,525807944,Revenue sources
+2022,Receipts,Category,Revenue from the Commonwealth,,101649627,Revenue sources
+2022,Receipts,Category,Revenue from the Federal Government,,40015038,Revenue sources
+2022,Receipts,Category,Charges for Services,,57104738,Revenue sources
+2022,Receipts,Category,Revenue from the Use of Money and Property,,14973158,Revenue sources
+2022,Receipts,Category,"Permits, Fees & Regulatory Licenses",,52439181,Revenue sources
+2022,Receipts,Category,Fines and Forfeitures,,8727970,Revenue sources
+2022,Receipts,Category,Other Revenue,,15526944,Revenue sources
+2022,Disbursements,Category,Schools,,2382879688,FY 2021-2027 program areas
+2022,Disbursements,Category,Public Safety,,549865417,FY 2021-2027 program areas
+2022,Disbursements,Category,Health and Welfare,,505632402,FY 2021-2027 program areas
+2022,Disbursements,Category,Nondepartmental (Fringe Benefits),,414652305,FY 2021-2027 program areas
+2022,Disbursements,Category,Community Development & Transportation,,161215305,FY 2021-2027 program areas
+2022,Disbursements,Category,Central Services,,120710574,FY 2021-2027 program areas
+2022,Disbursements,Category,County Debt,,131317132,FY 2021-2027 program areas
+2022,Disbursements,Category,Public Works,,82068220,FY 2021-2027 program areas
+2022,Disbursements,Category,Parks and Libraries,,58385135,FY 2021-2027 program areas
+2022,Disbursements,Category,Judicial Administration,,47520412,FY 2021-2027 program areas
+2022,Disbursements,Category,Legislative-Executive,,35475703,FY 2021-2027 program areas
+2022,Disbursements,Category,Capital,,18678045,FY 2021-2027 program areas
+2022,Disbursements,Category,Contributories/Grants,,18925103,FY 2021-2027 program areas
+2022,Disbursements,Category,Reserves,,0,FY 2021-2027 program areas
+2022,Disbursements,Detail,School operating transfer,Schools,2172700000,
+2022,Disbursements,Detail,School debt service,Schools,197100000,
+2022,Disbursements,Detail,School construction (capital),Schools,13100000,
+2022,Receipts,Detail,Local sales tax,Local Taxes,199200000,
+2022,Receipts,Detail,BPOL tax,Local Taxes,170000000,
+2022,Receipts,Detail,Consumer utility taxes,Local Taxes,44900000,
+2022,Receipts,Detail,Other local taxes,Local Taxes,111700000,
+2022,Disbursements,Detail,Police,Public Safety,220800000,
+2022,Disbursements,Detail,Fire and Rescue,Public Safety,219800000,
+2022,Disbursements,Detail,Sheriff (public safety portion),Public Safety,51400000,
+2022,Disbursements,Detail,Other public safety,Public Safety,57900000,
+2023,Receipts,Category,Real Estate Taxes,,3199106841,Revenue sources
+2023,Receipts,Category,Personal Property Taxes,,732207537,Revenue sources
+2023,Receipts,Category,Local Taxes,,573797248,Revenue sources
+2023,Receipts,Category,Revenue from the Commonwealth,,102981632,Revenue sources
+2023,Receipts,Category,Revenue from the Federal Government,,40950532,Revenue sources
+2023,Receipts,Category,Charges for Services,,58506226,Revenue sources
+2023,Receipts,Category,Revenue from the Use of Money and Property,,22334209,Revenue sources
+2023,Receipts,Category,"Permits, Fees & Regulatory Licenses",,10768187,Revenue sources
+2023,Receipts,Category,Fines and Forfeitures,,8166007,Revenue sources
+2023,Receipts,Category,Other Revenue,,17014267,Revenue sources
+2023,Disbursements,Category,Schools,,2490779871,FY 2021-2027 program areas
+2023,Disbursements,Category,Public Safety,,580276297,FY 2021-2027 program areas
+2023,Disbursements,Category,Health and Welfare,,549712346,FY 2021-2027 program areas
+2023,Disbursements,Category,Nondepartmental (Fringe Benefits),,441675466,FY 2021-2027 program areas
+2023,Disbursements,Category,Community Development & Transportation,,163894303,FY 2021-2027 program areas
+2023,Disbursements,Category,Central Services,,128574713,FY 2021-2027 program areas
+2023,Disbursements,Category,County Debt,,133672574,FY 2021-2027 program areas
+2023,Disbursements,Category,Public Works,,79135160,FY 2021-2027 program areas
+2023,Disbursements,Category,Parks and Libraries,,62694886,FY 2021-2027 program areas
+2023,Disbursements,Category,Judicial Administration,,50206856,FY 2021-2027 program areas
+2023,Disbursements,Category,Legislative-Executive,,43872642,FY 2021-2027 program areas
+2023,Disbursements,Category,Capital,,25495773,FY 2021-2027 program areas
+2023,Disbursements,Category,Contributories/Grants,,20377231,FY 2021-2027 program areas
+2023,Disbursements,Category,Reserves,,3666829,FY 2021-2027 program areas
+2023,Disbursements,Detail,School operating transfer,Schools,2275300000,
+2023,Disbursements,Detail,School debt service,Schools,199900000,
+2023,Disbursements,Detail,School construction (capital),Schools,15600000,
+2023,Receipts,Detail,Local sales tax,Local Taxes,224200000,
+2023,Receipts,Detail,BPOL tax,Local Taxes,180800000,
+2023,Receipts,Detail,Consumer utility taxes,Local Taxes,44400000,
+2023,Receipts,Detail,Other local taxes,Local Taxes,124400000,
+2023,Disbursements,Detail,Police,Public Safety,235500000,
+2023,Disbursements,Detail,Fire and Rescue,Public Safety,235400000,
+2023,Disbursements,Detail,Sheriff (public safety portion),Public Safety,54400000,
+2023,Disbursements,Detail,Other public safety,Public Safety,55100000,
+2024,Receipts,Category,Real Estate Taxes,,3372250645,Revenue sources
+2024,Receipts,Category,Personal Property Taxes,,737455015,Revenue sources
+2024,Receipts,Category,Local Taxes,,608008172,Revenue sources
+2024,Receipts,Category,Revenue from the Commonwealth,,114350326,Revenue sources
+2024,Receipts,Category,Revenue from the Federal Government,,40950532,Revenue sources
+2024,Receipts,Category,Charges for Services,,63309540,Revenue sources
+2024,Receipts,Category,Revenue from the Use of Money and Property,,126702223,Revenue sources
+2024,Receipts,Category,"Permits, Fees & Regulatory Licenses",,9835922,Revenue sources
+2024,Receipts,Category,Fines and Forfeitures,,7476019,Revenue sources
+2024,Receipts,Category,Other Revenue,,17419244,Revenue sources
+2024,Disbursements,Category,Schools,,2635038307,FY 2021-2027 program areas
+2024,Disbursements,Category,Public Safety,,632403352,FY 2021-2027 program areas
+2024,Disbursements,Category,Health and Welfare,,585335825,FY 2021-2027 program areas
+2024,Disbursements,Category,Nondepartmental (Fringe Benefits),,495727924,FY 2021-2027 program areas
+2024,Disbursements,Category,Community Development & Transportation,,172844687,FY 2021-2027 program areas
+2024,Disbursements,Category,Central Services,,138813528,FY 2021-2027 program areas
+2024,Disbursements,Category,County Debt,,137780516,FY 2021-2027 program areas
+2024,Disbursements,Category,Public Works,,86796850,FY 2021-2027 program areas
+2024,Disbursements,Category,Parks and Libraries,,68286335,FY 2021-2027 program areas
+2024,Disbursements,Category,Judicial Administration,,54242950,FY 2021-2027 program areas
+2024,Disbursements,Category,Legislative-Executive,,49589106,FY 2021-2027 program areas
+2024,Disbursements,Category,Capital,,26534615,FY 2021-2027 program areas
+2024,Disbursements,Category,Contributories/Grants,,24228350,FY 2021-2027 program areas
+2024,Disbursements,Category,Reserves,,0,FY 2021-2027 program areas
+2024,Disbursements,Detail,School operating transfer,Schools,2419400000,
+2024,Disbursements,Detail,School debt service,Schools,200000000,
+2024,Disbursements,Detail,School construction (capital),Schools,15600000,
+2024,Receipts,Detail,Local sales tax,Local Taxes,247800000,
+2024,Receipts,Detail,BPOL tax,Local Taxes,199500000,
+2024,Receipts,Detail,Consumer utility taxes,Local Taxes,44900000,
+2024,Receipts,Detail,Other local taxes,Local Taxes,115700000,
+2024,Disbursements,Detail,Police,Public Safety,259000000,
+2024,Disbursements,Detail,Fire and Rescue,Public Safety,253400000,
+2024,Disbursements,Detail,Sheriff (public safety portion),Public Safety,56600000,
+2024,Disbursements,Detail,Other public safety,Public Safety,63600000,
+2025,Receipts,Category,Real Estate Taxes,,3574204859,Revenue sources
+2025,Receipts,Category,Personal Property Taxes,,812311989,Revenue sources
+2025,Receipts,Category,Local Taxes,,622131783,Revenue sources
+2025,Receipts,Category,Revenue from the Commonwealth,,116996680,Revenue sources
+2025,Receipts,Category,Revenue from the Federal Government,,41150532,Revenue sources
+2025,Receipts,Category,Charges for Services,,69024437,Revenue sources
+2025,Receipts,Category,Revenue from the Use of Money and Property,,166146069,Revenue sources
+2025,Receipts,Category,"Permits, Fees & Regulatory Licenses",,11430461,Revenue sources
+2025,Receipts,Category,Fines and Forfeitures,,9214101,Revenue sources
+2025,Receipts,Category,Other Revenue,,20363644,Revenue sources
+2025,Disbursements,Category,Schools,,2808938307,FY 2021-2027 program areas
+2025,Disbursements,Category,Public Safety,,678218473,FY 2021-2027 program areas
+2025,Disbursements,Category,Health and Welfare,,603011086,FY 2021-2027 program areas
+2025,Disbursements,Category,Nondepartmental (Fringe Benefits),,553173776,FY 2021-2027 program areas
+2025,Disbursements,Category,Community Development & Transportation,,190145532,FY 2021-2027 program areas
+2025,Disbursements,Category,Central Services,,144668238,FY 2021-2027 program areas
+2025,Disbursements,Category,County Debt,,149380516,FY 2021-2027 program areas
+2025,Disbursements,Category,Public Works,,87506358,FY 2021-2027 program areas
+2025,Disbursements,Category,Parks and Libraries,,71077313,FY 2021-2027 program areas
+2025,Disbursements,Category,Judicial Administration,,57089421,FY 2021-2027 program areas
+2025,Disbursements,Category,Legislative-Executive,,52900059,FY 2021-2027 program areas
+2025,Disbursements,Category,Capital,,32457700,FY 2021-2027 program areas
+2025,Disbursements,Category,Contributories/Grants,,24752250,FY 2021-2027 program areas
+2025,Disbursements,Category,Reserves,,0,FY 2021-2027 program areas
+2025,Disbursements,Detail,School operating transfer,Schools,2584400000,
+2025,Disbursements,Detail,School debt service,Schools,208900000,
+2025,Disbursements,Detail,School construction (capital),Schools,15600000,
+2025,Receipts,Detail,Local sales tax,Local Taxes,246400000,
+2025,Receipts,Detail,BPOL tax,Local Taxes,211400000,
+2025,Receipts,Detail,Consumer utility taxes,Local Taxes,44900000,
+2025,Receipts,Detail,Other local taxes,Local Taxes,119400000,
+2025,Disbursements,Detail,Police,Public Safety,284200000,
+2025,Disbursements,Detail,Fire and Rescue,Public Safety,267900000,
+2025,Disbursements,Detail,Sheriff (public safety portion),Public Safety,57600000,
+2025,Disbursements,Detail,Other public safety,Public Safety,68700000,
+2026,Receipts,Category,Real Estate Taxes,,3737057704,Revenue sources
+2026,Receipts,Category,Personal Property Taxes,,806661522,Revenue sources
+2026,Receipts,Category,Local Taxes,,729881785,Revenue sources
+2026,Receipts,Category,Revenue from the Commonwealth,,122745979,Revenue sources
+2026,Receipts,Category,Revenue from the Federal Government,,44927651,Revenue sources
+2026,Receipts,Category,Charges for Services,,71808877,Revenue sources
+2026,Receipts,Category,Revenue from the Use of Money and Property,,152662534,Revenue sources
+2026,Receipts,Category,"Permits, Fees & Regulatory Licenses",,12985962,Revenue sources
+2026,Receipts,Category,Fines and Forfeitures,,9214101,Revenue sources
+2026,Receipts,Category,Other Revenue,,21234575,Revenue sources
+2026,Disbursements,Category,Schools,,2934279324,FY 2021-2027 program areas
+2026,Disbursements,Category,Public Safety,,696358860,FY 2021-2027 program areas
+2026,Disbursements,Category,Health and Welfare,,622709531,FY 2021-2027 program areas
+2026,Disbursements,Category,Nondepartmental (Fringe Benefits),,608011092,FY 2021-2027 program areas
+2026,Disbursements,Category,Community Development & Transportation,,195649489,FY 2021-2027 program areas
+2026,Disbursements,Category,Central Services,,157863693,FY 2021-2027 program areas
+2026,Disbursements,Category,County Debt,,157980516,FY 2021-2027 program areas
+2026,Disbursements,Category,Public Works,,93307313,FY 2021-2027 program areas
+2026,Disbursements,Category,Parks and Libraries,,73303856,FY 2021-2027 program areas
+2026,Disbursements,Category,Judicial Administration,,59954062,FY 2021-2027 program areas
+2026,Disbursements,Category,Legislative-Executive,,53461476,FY 2021-2027 program areas
+2026,Disbursements,Category,Capital,,32007700,FY 2021-2027 program areas
+2026,Disbursements,Category,Contributories/Grants,,25872280,FY 2021-2027 program areas
+2026,Disbursements,Category,Reserves,,0,FY 2021-2027 program areas
+2026,Disbursements,Detail,School operating transfer,Schools,2703100000,
+2026,Disbursements,Detail,School debt service,Schools,215600000,
+2026,Disbursements,Detail,School construction (capital),Schools,15600000,
+2026,Receipts,Detail,Local sales tax,Local Taxes,251400000,
+2026,Receipts,Detail,BPOL tax,Local Taxes,225000000,
+2026,Receipts,Detail,Meals (food & beverage) tax,Local Taxes,67900000,
+2026,Receipts,Detail,Consumer utility taxes,Local Taxes,44900000,
+2026,Receipts,Detail,Other local taxes,Local Taxes,140800000,
+2026,Disbursements,Detail,Police,Public Safety,290500000,
+2026,Disbursements,Detail,Fire and Rescue,Public Safety,272700000,
+2026,Disbursements,Detail,Sheriff (public safety portion),Public Safety,57300000,
+2026,Disbursements,Detail,Other public safety,Public Safety,75900000,
+2027,Receipts,Category,Real Estate Taxes,,3852095876,Revenue sources
+2027,Receipts,Category,Personal Property Taxes,,862706774,Revenue sources
+2027,Receipts,Category,Local Taxes,,802448999,Revenue sources
+2027,Receipts,Category,Revenue from the Commonwealth,,125531461,Revenue sources
+2027,Receipts,Category,Revenue from the Federal Government,,44218932,Revenue sources
+2027,Receipts,Category,Charges for Services,,78104347,Revenue sources
+2027,Receipts,Category,Revenue from the Use of Money and Property,,152673399,Revenue sources
+2027,Receipts,Category,"Permits, Fees & Regulatory Licenses",,13496929,Revenue sources
+2027,Receipts,Category,Fines and Forfeitures,,10064376,Revenue sources
+2027,Receipts,Category,Other Revenue,,21767157,Revenue sources
+2027,Disbursements,Category,Schools,,3051968434,FY 2021-2027 program areas
+2027,Disbursements,Category,Public Safety,,728222594,FY 2021-2027 program areas
+2027,Disbursements,Category,Health and Welfare,,644896605,FY 2021-2027 program areas
+2027,Disbursements,Category,Nondepartmental (Fringe Benefits),,631976588,FY 2021-2027 program areas
+2027,Disbursements,Category,Community Development & Transportation,,194111799,FY 2021-2027 program areas
+2027,Disbursements,Category,Central Services,,173895994,FY 2021-2027 program areas
+2027,Disbursements,Category,County Debt,,165399005,FY 2021-2027 program areas
+2027,Disbursements,Category,Public Works,,96956613,FY 2021-2027 program areas
+2027,Disbursements,Category,Parks and Libraries,,110257128,FY 2021-2027 program areas
+2027,Disbursements,Category,Judicial Administration,,64281921,FY 2021-2027 program areas
+2027,Disbursements,Category,Legislative-Executive,,55192006,FY 2021-2027 program areas
+2027,Disbursements,Category,Capital,,26831362,FY 2021-2027 program areas
+2027,Disbursements,Category,Contributories/Grants,,26543048,FY 2021-2027 program areas
+2027,Disbursements,Category,Reserves,,0,FY 2021-2027 program areas
+2027,Disbursements,Detail,School operating transfer,Schools,2801800000,
+2027,Disbursements,Detail,School debt service,Schools,227000000,
+2027,Disbursements,Detail,School construction (capital),Schools,23100000,
+2027,Receipts,Detail,Local sales tax,Local Taxes,258400000,
+2027,Receipts,Detail,BPOL tax,Local Taxes,228400000,
+2027,Receipts,Detail,Meals (food & beverage) tax,Local Taxes,135800000,
+2027,Receipts,Detail,Consumer utility taxes,Local Taxes,45300000,
+2027,Receipts,Detail,Other local taxes,Local Taxes,134600000,
+2027,Disbursements,Detail,Police,Public Safety,302400000,
+2027,Disbursements,Detail,Fire and Rescue,Public Safety,284200000,
+2027,Disbursements,Detail,Sheriff (public safety portion),Public Safety,58900000,
+2027,Disbursements,Detail,Other public safety,Public Safety,82700000,

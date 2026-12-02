@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fairfax Budget Trends</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a public-finance explainer at a newspaper graphics desk's standard
+   IDEA an atlas plate of the county budget: one deep-sea sheet, every layer on one shared time axis
+   PICTURE a full-width stacked area of ten adopted budgets, then a year slice and a department strip on the same years
+   COLOUR night: deep sea #0a2540 ground, white ink, sky #8fd3ff selection; day: white ground, deep-sea ink, harbour blue #0b6fbf selection; validated eight-hue series palette per theme + neutral Other
+   TYPE Hanken Grotesk 300 for display figures, 400/500/700 for text
+   LAYOUT nav, finding + figures, full-bleed chart; below, year band, department band, documents band; stacks under 760px */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a2540);--panel:light-dark(#f1f5f9,#0d2c4c);--line:light-dark(#d5dfe9,#1f4670);--ink:light-dark(#0a2540,#ffffff);--ink2:light-dark(#4b5e74,#b9cbde);--sky:light-dark(#0b6fbf,#8fd3ff);--pink:light-dark(#c2185b,#ff5c8a);--up:light-dark(#137a3f,#7fe0a0);--dn:light-dark(#c0265a,#ff8fae);--tipbg:light-dark(#0a2540,#ffffff);--tipink:light-dark(#ffffff,#0a2540);--tipsub:light-dark(#b9cbde,#52627a);--hatchbg:light-dark(#e3eaf1,#33506f);--hatchfg:light-dark(#7c8da2,#c3cfdc)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--sky)}
+button{font:inherit;color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.band+.band{border-top:1px solid var(--line)}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in oklab,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding-inline:max(5vw,16px)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 20px;min-height:56px}
+.brand{font-weight:700;font-size:17px;margin-right:auto;text-decoration:none;color:var(--ink)}
+.brand span{font-weight:400;color:var(--ink2)}
+nav a.l{color:var(--ink2);text-decoration:none;padding:12px 2px}
+nav a.l:hover,nav a.l:focus-visible{color:var(--ink)}
+h1,h2{font-weight:300;letter-spacing:-.02em;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,4.4vw,52px);max-width:22ch}
+h2{font-size:clamp(28px,3vw,40px)}
+.lede{color:var(--ink2);margin:12px 0 0;max-width:68ch}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:16px 28px;margin:24px 0 20px}
+.fg b{display:block;font-weight:300;font-size:clamp(26px,3vw,36px);line-height:1.1;white-space:nowrap;font-variant-numeric:tabular-nums}
+.fg span{color:var(--ink2);font-size:14px}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-bottom:10px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px}
+.seg button{border:0;background:none;padding:8px 16px;border-radius:999px;min-height:40px;cursor:pointer;color:var(--ink2)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:500}
+.legend{display:flex;flex-wrap:wrap;gap:4px 6px}
+.chip{display:inline-flex;align-items:center;gap:7px;border:1px solid transparent;background:none;border-radius:999px;padding:6px 11px;min-height:36px;font-size:14px;cursor:pointer;color:var(--ink2)}
+.chip:hover{border-color:var(--line);color:var(--ink)}
+.chip[aria-pressed=true]{border-color:var(--sky);color:var(--ink)}
+.sw{width:11px;height:11px;border-radius:3px;flex:none}
+button:focus-visible,a:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+.fig{position:relative;min-height:440px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
+#dfig{min-height:300px}
+svg text{font:13px "Hanken Grotesk",system-ui,sans-serif;fill:var(--ink2);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+svg text.k{fill:var(--ink);font-weight:500}
+.hint{color:var(--ink2);font-size:14px;margin:8px 0 0}
+.tip{position:absolute;pointer-events:none;background:var(--tipbg);color:var(--tipink);border-radius:8px;padding:10px 12px;font-size:13px;line-height:1.35;box-shadow:0 6px 24px rgba(10,37,64,.3);min-width:220px;max-width:280px;display:none;z-index:3}
+.tip h4{margin:0 0 6px;font-size:14px;display:flex;justify-content:space-between;gap:12px}
+.tip .r{display:grid;grid-template-columns:10px minmax(0,1fr) auto auto;gap:7px;align-items:center;padding:1px 0}
+.tip .r.on{font-weight:700}
+.tip .n{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.tip .s{color:var(--tipsub);text-align:right;width:3.2em}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:28px 48px;margin-top:22px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.yb{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:8px 12px;min-height:40px;cursor:pointer;font-variant-numeric:tabular-nums;color:var(--ink2)}
+.yb[aria-pressed=true]{background:var(--sky);border-color:var(--sky);color:var(--bg);font-weight:700}
+.note{border-left:2px solid var(--sky);padding:2px 0 2px 14px;color:var(--ink2);margin:18px 0 0;font-size:15px}
+.rows{display:grid;gap:2px}
+.rh,.row{display:grid;grid-template-columns:12px minmax(0,1.5fr) minmax(40px,1fr) 5.6em 4em 4.6em;gap:10px;align-items:center}
+.rh{font-size:13px;color:var(--ink2);padding:0 10px 6px;border-bottom:1px solid var(--line)}
+.rh span:nth-child(n+4),.row .n{text-align:right}
+.row{border:0;background:none;text-align:left;padding:8px 10px;border-radius:6px;cursor:pointer;width:100%}
+.row:hover{background:var(--panel)}
+.row.on{background:var(--panel);box-shadow:inset 0 0 0 1px var(--line)}
+.row .n{font-variant-numeric:tabular-nums;white-space:nowrap;font-size:15px}
+.row .m{color:var(--ink2)}
+.bar{height:10px;background:color-mix(in oklab,var(--line) 50%,transparent);border-radius:0 4px 4px 0}
+.bar i{display:block;height:100%;border-radius:0 4px 4px 0}
+.up{color:var(--up)}.dn{color:var(--dn)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{font-weight:500;color:var(--ink2);font-size:13px}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+tr.on td{background:var(--panel)}
+.leg2{display:flex;flex-wrap:wrap;gap:4px 16px;margin:10px 0 0;font-size:14px;color:var(--ink2)}
+.leg2 span{display:inline-flex;align-items:center;gap:7px}
+.parts{margin:18px 0 0;padding:0;list-style:none;font-size:15px}
+.parts li{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid var(--line)}
+.parts li b{font-weight:400;font-variant-numeric:tabular-nums;white-space:nowrap}
+.docs td a{display:inline-block;padding:4px 0}
+.yl{border:0;background:none;padding:6px 0;cursor:pointer;font-weight:500;color:var(--ink)}
+.pages{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px}
+.pages a{padding:7px 14px;border-radius:999px;text-decoration:none;color:var(--ink2);font-size:15px;min-height:36px;display:inline-flex;align-items:center}
+.pages a:hover{color:var(--ink)}
+.pages a[aria-current=page]{background:var(--ink);color:var(--bg);font-weight:500}
+.hatch{background:repeating-linear-gradient(45deg,var(--hatchfg) 0 3px,var(--hatchbg) 3px 6px)}
+.brand{margin-right:0}.sp{flex:1}
+.sel{display:inline-flex;align-items:center;gap:8px;color:var(--ink2)}
+select{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 12px;min-height:44px;cursor:pointer}
+select:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+.crh,.crow{display:grid;grid-template-columns:12px minmax(0,1.3fr) 6.4em 6.4em minmax(110px,1.6fr) 6.6em 4.8em;gap:12px;align-items:center}
+.crh{font-size:13px;color:var(--ink2);padding:0 10px 6px;border-bottom:1px solid var(--line)}
+.crh span:nth-child(n+3){text-align:right}.crh span:nth-child(5){text-align:center}
+.crow{border:0;border-bottom:1px solid var(--line);background:none;text-align:left;padding:10px;width:100%;cursor:pointer}
+.crow:hover{background:var(--panel)}
+.crow .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-size:15px}
+.crow.t{font-weight:700;cursor:default;border-bottom:0}.crow.t:hover{background:none}
+.dv{position:relative;height:14px}.dv i{position:absolute;top:0;bottom:0;border-radius:3px}.dv b{position:absolute;top:-5px;bottom:-5px;width:1px;background:var(--ink2)}
+@media(max-width:700px){.crh{display:none}.crow{grid-template-columns:12px minmax(0,1fr) auto auto;grid-template-areas:"s nm d p" ". a b b" ". bar bar bar";row-gap:6px}.crow>:nth-child(1){grid-area:s}.crow>:nth-child(2){grid-area:nm}.crow>:nth-child(3){grid-area:a;text-align:left}.crow>:nth-child(4){grid-area:b}.crow>:nth-child(5){grid-area:bar}.crow>:nth-child(6){grid-area:d}.crow>:nth-child(7){grid-area:p}.crow .n[data-l]::before{content:attr(data-l) ' ';color:var(--ink2);font-weight:400}}
+footer{color:var(--ink2);font-size:14px}
+footer p{margin:0 0 8px;max-width:80ch}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){
+ nav{position:static}.brand span{display:none}nav .wrap{min-height:48px}nav a.l{padding:8px 2px;font-size:14px}
+ #top .lede{display:none}.figs{gap:10px 20px;margin:16px 0 14px}.fg b{font-size:26px}
+ .legend .chip{min-height:30px;padding:3px 8px;font-size:13px;gap:5px}
+ .fig{min-height:360px}
+ .rh{display:none}
+ .row{grid-template-columns:12px minmax(0,1fr) auto auto;grid-template-areas:"s nm amt chg" ". bar bar sh";row-gap:6px}
+ .row>:nth-child(1){grid-area:s}.row>:nth-child(2){grid-area:nm}.row>:nth-child(3){grid-area:bar}.row>:nth-child(4){grid-area:amt}.row>:nth-child(5){grid-area:sh}.row>:nth-child(6){grid-area:chg}
+ table{font-size:13px}th,td{padding:7px 6px}
+}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a class="brand" href="index.html">Fairfax Budget Trends</a><div class="pages" aria-label="Budget"><a href="index.html" aria-current="page">General Fund</a><a href="capital.html">Capital budget</a></div><span class="sp"></span><a class="l" href="#by-year">By year</a><a class="l" href="#by-department">By department</a><a class="l" href="#compare">Compare</a><a class="l" href="#documents">Budget documents</a></div></nav>
+
+<header class="band" id="top"><div class="wrap">
+ <h1 id="h1">Fairfax County's General Fund budget over ten years</h1>
+ <p class="lede" id="lede">Adopted budgets from FY 2018 to FY 2027. Each bar is one year, split by area of spending; hover to read a year, click to open that year and that area below.</p>
+ <div class="figs" id="figs"></div>
+ <div class="ctl">
+  <div class="seg" role="group" aria-label="Show"><button id="mSpend" aria-pressed="true">Spending</button><button id="mRev" aria-pressed="false">Revenue</button></div>
+  <div class="legend" id="legend"></div>
+ </div>
+ <div class="fig" id="mfig"><svg id="main" role="img" aria-label="Stacked bar chart of the General Fund by category, FY 2018 to FY 2027"></svg><div class="tip" id="tip"></div></div>
+ <p class="hint">Hover or tap for each year's values. Click a bar to load that year and that area in the sections below.</p>
+</div></header>
+
+<section class="band" id="by-year"><div class="wrap">
+ <h2 id="yTitle">FY 2027</h2>
+ <div class="chips" id="ychips" role="group" aria-label="Fiscal year"></div>
+ <div class="two">
+  <div><div class="figs" id="yfigs" style="grid-template-columns:repeat(auto-fit,minmax(9em,1fr));margin-top:4px"></div><div id="ynote"></div></div>
+  <div><div class="rows" id="yrows"></div></div>
+ </div>
+</div></section>
+
+<section class="band" id="by-department"><div class="wrap">
+ <h2 id="dTitle">Schools</h2>
+ <div class="chips" id="dchips" role="group" aria-label="Department"></div>
+ <div class="two">
+  <div><div class="figs" id="dfigs" style="grid-template-columns:repeat(auto-fit,minmax(9em,1fr));margin-top:4px"></div><p class="note" id="dnote"></p><h3 id="pTitle" style="font-weight:500;font-size:16px;margin:22px 0 0"></h3><ul class="parts" id="parts"></ul><p class="hint" id="chap" style="margin-top:14px"></p></div>
+  <div><div class="fig" id="dfig"><svg id="dsvg" role="img" aria-label="Department spending by year"></svg><div class="tip" id="dtip"></div></div><div class="leg2" id="dleg"></div>
+   <div class="scroll" style="margin-top:18px"><table id="dtab"></table></div><div id="dfoot"></div></div>
+ </div>
+</div></section>
+
+<section class="band" id="compare"><div class="wrap">
+ <h2 id="cTitle">Compare two years</h2>
+ <div class="ctl" style="margin-top:18px"><label class="sel">From <select id="cA"></select></label><label class="sel">To <select id="cB"></select></label><button class="chip" id="cSwap" style="border-color:var(--line)">Swap</button></div>
+ <div class="figs" id="cfigs"></div>
+ <p class="note" id="cnote" style="margin:0 0 20px"></p>
+ <div id="crows"></div><div id="cfoot"></div>
+ <p class="hint">Sorted by dollar change. Click a department to see its full ten-year trend.</p>
+</div></section>
+<section class="band" id="documents"><div class="wrap">
+ <h2>Budget documents by year</h2>
+ <p class="lede">Each year's adopted budget is published in volumes: the Overview, Volume 1 (General Fund, by department), Volume 2 (capital construction and other funds) and the five-year Capital Improvement Program (CIP). The revenue and spending charts are the one-page “Where It Comes From” and “Where It Goes” summaries every figure on this site comes from.</p>
+ <div class="scroll" style="margin-top:20px"><table class="docs" id="docs"></table></div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+ <p>Figures are adopted General Fund budgets from Fairfax County's Adopted Budget Plans, not year-end actual spending. Revenue excludes the beginning balance and transfers from other funds, so spending can be higher than revenue in a given year.</p>
+ <p>Spending areas use the county's program areas. The county regrouped some areas in FY 2021; the nine layers here combine them so every year is comparable. Detail lines are rounded to the nearest $0.1 million in the source charts.</p>
+ <p>An independent explainer, not an official Fairfax County website.</p>
+</div></footer>
+
+<script>
+{
+const DATA={"Y":[2018,2019,2020,2021,2022,2023,2024,2025,2026,2027],"RC":["Real Estate Taxes","Personal Property Taxes","Local Taxes","Revenue from the Commonwealth","Revenue from the Federal Government","Charges for Services","Revenue from the Use of Money and Property","Permits, Fees & Regulatory Licenses","Fines and Forfeitures","Other Revenue"],"R":{"2018":[2649504731,611766244,515390893,99196374,32175146,81370947,32280345,50891047,11684270,16480180],"2019":[2790371574,623280032,521305877,98151175,35682621,81868225,49159119,53009977,12178536,16636952],"2020":[2890593420,640494857,537425572,100668674,39350986,83305683,82283249,53559013,12583545,16934540],"2021":[3002075466,639338332,489100905,101398978,40235797,83119246,24257799,49642908,11795664,16234444],"2022":[3047959917,654120443,525807944,101649627,40015038,57104738,14973158,52439181,8727970,15526944],"2023":[3199106841,732207537,573797248,102981632,40950532,58506226,22334209,10768187,8166007,17014267],"2024":[3372250645,737455015,608008172,114350326,40950532,63309540,126702223,9835922,7476019,17419244],"2025":[3574204859,812311989,622131783,116996680,41150532,69024437,166146069,11430461,9214101,20363644],"2026":[3737057704,806661522,729881785,122745979,44927651,71808877,152662534,12985962,9214101,21234575],"2027":[3852095876,862706774,802448999,125531461,44218932,78104347,152673399,13496929,10064376,21767157]},"D":{"2018":[["Schools",2169150553],["Public Safety",488365815],["Health and Welfare",449890515],["Nondepartmental",374280517],["Transfers",148162740],["Central Services",78816921],["County Debt",146035225],["Public Works",77253623],["Parks and Libraries",53049557],["Community Development",51314773],["Judicial Administration",38900021],["Legislative-Executive Functions",31401904]],"2019":[["Schools",2260640240],["Public Safety",510383677],["Health and Welfare",465581474],["Nondepartmental",393283870],["Transfers",155466698],["Central Services",85125804],["County Debt",149052944],["Public Works",78841337],["Parks and Libraries",55954588],["Community Development",53702586],["Judicial Administration",40056192],["Legislative-Executive Functions",32826232]],"2020":[["Schools",2347098879],["Public Safety",535631372],["Health and Welfare",493916984],["Nondepartmental",406110045],["Transfers",174578432],["Central Services",89839389],["County Debt",131759616],["Public Works",78968936],["Parks and Libraries",58047466],["Community Development",58176060],["Judicial Administration",41791299],["Legislative-Executive Functions",33511083]],"2021":[["Schools",2354604544],["Public Safety",535709328],["Health and Welfare",496313064],["Nondepartmental (Fringe Benefits)",415895158],["Community Development & Transportation",159111200],["Central Services",118909342],["County Debt",131040472],["Public Works",79689075],["Parks and Libraries",57746666],["Judicial Administration",43325535],["Legislative-Executive",34301327],["Capital",18989660],["Contributories/Grants",18939403],["Reserves",8263008]],"2022":[["Schools",2382879688],["Public Safety",549865417],["Health and Welfare",505632402],["Nondepartmental (Fringe Benefits)",414652305],["Community Development & Transportation",161215305],["Central Services",120710574],["County Debt",131317132],["Public Works",82068220],["Parks and Libraries",58385135],["Judicial Administration",47520412],["Legislative-Executive",35475703],["Capital",18678045],["Contributories/Grants",18925103],["Reserves",0]],"2023":[["Schools",2490779871],["Public Safety",580276297],["Health and Welfare",549712346],["Nondepartmental (Fringe Benefits)",441675466],["Community Development & Transportation",163894303],["Central Services",128574713],["County Debt",133672574],["Public Works",79135160],["Parks and Libraries",62694886],["Judicial Administration",50206856],["Legislative-Executive",43872642],["Capital",25495773],["Contributories/Grants",20377231],["Reserves",3666829]],"2024":[["Schools",2635038307],["Public Safety",632403352],["Health and Welfare",585335825],["Nondepartmental (Fringe Benefits)",495727924],["Community Development & Transportation",172844687],["Central Services",138813528],["County Debt",137780516],["Public Works",86796850],["Parks and Libraries",68286335],["Judicial Administration",54242950],["Legislative-Executive",49589106],["Capital",26534615],["Contributories/Grants",24228350],["Reserves",0]],"2025":[["Schools",2808938307],["Public Safety",678218473],["Health and Welfare",603011086],["Nondepartmental (Fringe Benefits)",553173776],["Community Development & Transportation",190145532],["Central Services",144668238],["County Debt",149380516],["Public Works",87506358],["Parks and Libraries",71077313],["Judicial Administration",57089421],["Legislative-Executive",52900059],["Capital",32457700],["Contributories/Grants",24752250],["Reserves",0]],"2026":[["Schools",2934279324],["Public Safety",696358860],["Health and Welfare",622709531],["Nondepartmental (Fringe Benefits)",608011092],["Community Development & Transportation",195649489],["Central Services",157863693],["County Debt",157980516],["Public Works",93307313],["Parks and Libraries",73303856],["Judicial Administration",59954062],["Legislative-Executive",53461476],["Capital",32007700],["Contributories/Grants",25872280],["Reserves",0]],"2027":[["Schools",3051968434],["Public Safety",728222594],["Health and Welfare",644896605],["Nondepartmental (Fringe Benefits)",631976588],["Community Development & Transportation",194111799],["Central Services",173895994],["County Debt",165399005],["Public Works",96956613],["Parks and Libraries",110257128],["Judicial Administration",64281921],["Legislative-Executive",55192006],["Capital",26831362],["Contributories/Grants",26543048],["Reserves",0]]},"SUB":{"schools":{"n":["Operating transfer","Debt service","School construction"],"v":[[1966.9,189.1,13.1],[2051.7,193.4,15.6],[2136.0,198.0,13.1],[2143.3,198.2,13.1],[2172.7,197.1,13.1],[2275.3,199.9,15.6],[2419.4,200.0,15.6],[2584.4,208.9,15.6],[2703.1,215.6,15.6],[2801.8,227.0,23.1]]},"safety":{"n":["Police","Fire and Rescue","Sheriff","Other public safety"],"v":[[192.7,203.0,49.3,43.4],[203.5,209.4,50.8,46.7],[215.4,219.0,52.5,48.7],[214.8,219.0,52.2,49.7],[220.8,219.8,51.4,57.9],[235.5,235.4,54.4,55.1],[259.0,253.4,56.6,63.6],[284.2,267.9,57.6,68.7],[290.5,272.7,57.3,75.9],[302.4,284.2,58.9,82.7]]},"health":{"n":["Community Services Board","Family Services","Neighborhood & Community Services","Health Department","Other"],"v":[[130.4,203.9,29.8,59.3,26.5],[135.4,218.4,31.1,62.4,18.3],[146.6,146.2,117.2,65.6,18.3],[147.6,147.7,83.2,67.7,50.1],[148.7,147.7,86.4,72.6,50.2],[165.2,156.6,98.7,83.1,46.2],[176.0,168.2,106.3,87.9,47.0],[181.4,172.6,109.9,90.8,48.3],[184.4,180.3,116.4,92.4,49.2],[190.6,185.7,128.0,95.3,45.2]]},"works":{"n":["Facilities Management","Other public works"],"v":[[58.0,19.3],[59.2,19.6],[58.7,20.3],[59.4,20.3],[61.5,20.6],[61.4,17.8],[66.9,19.9],[67.3,20.2],[73.1,20.2],[76.2,20.8]]},"parks":{"n":["Park Authority","Public Library"],"v":[[24.6,28.4],[26.6,29.4],[27.7,30.3],[27.4,30.3],[27.8,30.6],[30.7,32.0],[34.3,34.0],[36.1,35.0],[36.8,36.5],[72.8,37.5]]},"courts":{"n":["Sheriff (courts)","Circuit Court","Other courts"],"v":[[19.5,11.4,8.0],[20.0,11.8,8.3],[20.6,12.4,8.8],[20.6,12.5,10.2],[20.8,12.8,13.9],[22.0,13.4,14.8],[23.6,14.4,16.2],[25.0,15.0,17.0],[26.2,15.4,18.4],[30.3,15.9,18.2]]},"local":{"n":["Sales tax","BPOL tax","Meals tax","Consumer utility taxes","Other local taxes"],"v":[[183.3,161.0,0,44.9,126.2],[185.7,160.1,0,45.5,130.0],[193.2,173.4,0,45.5,125.3],[171.0,154.9,0,45.6,117.5],[199.2,170.0,0,44.9,111.7],[224.2,180.8,0,44.4,124.4],[247.8,199.5,0,44.9,115.7],[246.4,211.4,0,44.9,119.4],[251.4,225.0,67.9,44.9,140.8],[258.4,228.4,135.8,45.3,134.6]]}},"DOCS":{"2018":["https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/documents/fy2018/adopted/overview.pdf","https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/documents/fy2018/adopted/volume1.pdf","https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/documents/fy2018/adopted/volume2.pdf","https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/documents/fy2018/adopted/CIP.pdf","https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/documents/fy2018/adopted/volume1/where_from_pie_chart.pdf","https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/documents/fy2018/adopted/volume1/where_goes_pie_chart.pdf"],"2019":["https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/documents/fy2019/adopted/overview.pdf","https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/documents/fy2019/adopted/volume1.pdf","https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/documents/fy2019/adopted/volume2.pdf","https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/documents/fy2019/adopted/cip/cip.pdf","https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/documents/fy2019/adopted/volume1/where_from_pie_chart.pdf","https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/documents/fy2019/adopted/volume1/where_goes_pie_chart.pdf"],"2020":["https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/documents/fy2020/adopted/overview.pdf","https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/documents/fy2020/adopted/volume1.pdf","https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/documents/fy2020/adopted/volume2.pdf","https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/documents/fy2020/adopted/CIP.pdf","https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/documents/fy2020/adopted/volume1/where_from_pie_chart.pdf","https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/documents/fy2020/adopted/volume1/where_goes_pie_chart.pdf"],"2021":["https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/documents/fy2021/Adopted/overview.pdf","https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/documents/fy2021/adopted/volume1.pdf","https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/documents/fy2021/adopted/volume2.pdf","https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/documents/fy2021/Adopted/CIP.pdf","https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/documents/fy2021/Adopted/volume1/where-it-comes-from.pdf","https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/documents/fy2021/Adopted/volume1/where-it-goes.pdf"],"2022":["https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/documents/fy2022/Adopted/overview.pdf","https://www.fairfaxcounty.gov/budget/sites/budget/files/assets/documents/fy2022/adopted/volume1.pdf","https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/documents/fy2022/adopted/volume2.pdf","https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/documents/fy2022/adopted/CIP.pdf","https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/documents/fy2022/adopted/volume1/Pie-Chart-Where-it-Comes-From.pdf","https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/documents/fy2022/adopted/volume1/Pie-Chart-Where-it-Goes.pdf"],"2023":["https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/documents/fy2023/adopted/overview.pdf","https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/documents/fy2023/adopted/volume%201.pdf","https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/documents/fy2023/adopted/volume2.pdf","https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/documents/fy2023/adopted/CIP.pdf","https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/documents/fy2023/adopted/volume1/Pie%20Chart%20Where%20it%20Comes%20From.pdf","https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/documents/fy2023/adopted/volume1/Pie%20Chart%20Where%20it%20Goes%20BFFx.pdf"],"2024":["https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/documents/fy2024/adopted/overview.pdf","https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/documents/fy2024/adopted/volume%201.pdf","https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/documents/fy2024/adopted/volume%202.pdf","https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/documents/fy2024/adopted/CIP.pdf","https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/documents/fy2024/adopted/volume1/Pie%20Chart%20Where%20it%20Comes%20From.pdf","https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/documents/fy2024/adopted/volume1/Pie%20Chart%20Where%20it%20Goes.pdf"],"2025":["https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/Documents/fy2025/adopted/Overview.pdf","https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/Documents/fy2025/adopted/Volume%201.pdf","https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/Documents/fy2025/adopted/Volume%202.pdf","https://www.fairfaxcounty.gov/budget/fy-2025-fy-2029-adopted-capital-improvement-program-cip","https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/Documents/fy2025/adopted/volume1/Pie%20Chart%20Where%20it%20Comes%20From.pdf","https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/Documents/fy2025/adopted/volume1/Pie%20Chart%20Where%20it%20Goes.pdf"],"2026":["https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/Documents/fy2026/adopted/Overview.pdf","https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/Documents/fy2026/adopted/Volume%201.pdf","https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/Documents/fy2026/adopted/Volume%202.pdf","https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/Documents/fy2026/advertised/CIP.pdf","https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/Documents/fy2026/adopted/volume1/Pie%20Chart%20Where%20it%20Comes%20From.pdf","https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/Documents/fy2026/adopted/volume1/Pie%20Chart%20Where%20it%20Goes.pdf"],"2027":["https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/documents/fy2027/adopted/Overview.pdf","https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/documents/fy2027/adopted/volume%201.pdf","https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/documents/fy2027/adopted/volume%202.pdf","https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/documents/fy2027/adopted/CIP.pdf","https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/documents/fy2027/adopted/volume1/Pie%20Chart%20Where%20it%20Comes%20From.pdf","https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/documents/fy2027/adopted/volume1/Pie%20Chart%20Where%20it%20Goes.pdf"]},"CH":{"2018":{"le":"https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/documents/fy2018/adopted/volume1/leg_exec_pa.pdf","ja":"https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/documents/fy2018/adopted/volume1/judicial_admin_pa.pdf","ps":"https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/documents/fy2018/adopted/volume1/public_safety_pa.pdf","pw":"https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/documents/fy2018/adopted/volume1/public_works_pa.pdf","hw":"https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/documents/fy2018/adopted/volume1/health_welfare_pa.pdf","pl":"https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/documents/fy2018/adopted/volume1/parks_pa.pdf","cd":"https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/documents/fy2018/adopted/volume1/com_dev_pa.pdf","eb":"https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/documents/fy2018/adopted/volume1/89.pdf","rev":"https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/documents/fy2018/adopted/overview/15_General_Fund_Revenue_Overview.pdf","dis":"https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/documents/fy2018/adopted/overview/16_General_Fund_Disbursement_Overview.pdf"},"2019":{"le":"https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/documents/fy2019/adopted/volume1/leg_exec_pa.pdf","ja":"https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/documents/fy2019/adopted/volume1/judicial_admin_pa.pdf","ps":"https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/documents/fy2019/adopted/volume1/public_safety_pa.pdf","pw":"https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/documents/fy2019/adopted/volume1/public_works_pa.pdf","hw":"https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/documents/fy2019/adopted/volume1/health_welfare_pa.pdf","pl":"https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/documents/fy2019/adopted/volume1/parks_pa.pdf","cd":"https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/documents/fy2019/adopted/volume1/com_dev_pa.pdf","eb":"https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/documents/fy2019/adopted/volume1/89.pdf","rev":"https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/documents/fy2019/adopted/overview/15_General_Fund_Revenue_Overview.pdf","dis":"https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/documents/fy2019/adopted/overview/16_General_Fund_Disbursement_Overview.pdf"},"2020":{"le":"https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/documents/fy2020/adopted/volume1/leg_exec_pa.pdf","ja":"https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/documents/fy2020/adopted/volume1/judicial_admin_pa.pdf","ps":"https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/documents/fy2020/adopted/volume1/public_safety_pa.pdf","pw":"https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/documents/fy2020/adopted/volume1/public_works_pa.pdf","hw":"https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/documents/fy2020/adopted/volume1/health_welfare_pa.pdf","pl":"https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/documents/fy2020/adopted/volume1/parks_pa.pdf","cd":"https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/documents/fy2020/adopted/volume1/com_dev_pa.pdf","eb":"https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/documents/fy2020/adopted/volume1/89.pdf","rev":"https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/documents/fy2020/adopted/overview/15_General_Fund_Revenue_Overview.pdf","dis":"https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/documents/fy2020/adopted/overview/16_General_Fund_Disbursement_Overview.pdf"},"2021":{"le":"https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/documents/fy2021/Adopted/volume1/Legislative-Executive-Functions-Central-Services-Program-Area.pdf","ja":"https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/documents/fy2021/Adopted/volume1/Judicial-Admin-Program-Area.pdf","ps":"https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/documents/fy2021/Adopted/volume1/Public-Safety-Program-Area.pdf","pw":"https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/documents/fy2021/Adopted/volume1/Public-Works-Program-Area.pdf","hw":"https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/documents/fy2021/Adopted/volume1/Health-and-Welfare-Program-Area.pdf","pl":"https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/documents/fy2021/Adopted/volume1/Parks-Rec-and-Library-Program-Area.pdf","cd":"https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/documents/fy2021/Adopted/volume1/Community-Development-Program-Area.pdf","eb":"https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/documents/fy2021/Adopted/volume1/89.pdf","rev":"https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/documents/fy2021/adopted/overview/gf-fund-revenue-overview.pdf","dis":"https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/documents/fy2021/adopted/overview/gf-disbursement-overview.pdf"},"2022":{"le":"https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/documents/fy2022/Adopted/volume1/Legislative-Executive-Functions-Central-Services-Program-Area.pdf","ja":"https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/documents/fy2022/Adopted/volume1/Judicial-Admin-Program-Area.pdf","ps":"https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/documents/fy2022/Adopted/volume1/Public-Safety-Program-Area.pdf","pw":"https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/documents/fy2022/Adopted/volume1/Public-Works-Program-Area.pdf","hw":"https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/documents/fy2022/Adopted/volume1/Health-and-Welfare-Program-Area.pdf","pl":"https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/documents/fy2022/Adopted/volume1/Parks-Rec-and-Library-Program-Area.pdf","cd":"https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/documents/fy2022/adopted/volume1/Community-Development-Program-Area.pdf","eb":"https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/documents/fy2022/Adopted/volume1/89.pdf","rev":"https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/documents/fy2022/adopted/overview/General-Fund-Revenue-Overview.pdf","dis":"https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/documents/fy2022/adopted/overview/General-Fund-Disbursement-Overview.pdf"},"2023":{"le":"https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/documents/fy2023/adopted/volume1/Legislative-Executive%20Functions%20Central%20Services%20Program%20Area.pdf","ja":"https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/documents/fy2023/adopted/volume1/Judicial%20Admin%20Program%20Area.pdf","ps":"https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/documents/fy2023/adopted/volume1/Public%20Safety%20Program%20Area.pdf","pw":"https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/documents/fy2023/adopted/volume1/Public%20Works%20Program%20Area.pdf","hw":"https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/documents/fy2023/adopted/volume1/Health%20and%20Welfare%20Program%20Area.pdf","pl":"https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/documents/fy2023/adopted/volume1/Parks%20Rec%20and%20Library%20Program%20Area.pdf","cd":"https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/documents/fy2023/adopted/volume1/Community%20Development%20Program%20Area.pdf","eb":"https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/documents/fy2023/adopted/volume1/89.pdf","rev":"https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/documents/fy2023/adopted/overview/General%20Fund%20Revenue%20Overview.pdf","dis":"https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/documents/fy2023/adopted/overview/General%20Fund%20Disbursement%20Overview.pdf"},"2024":{"le":"https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/documents/fy2024/adopted/volume1/Legislative-Executive%20Functions%20Central%20Services%20Program%20Area.pdf","ja":"https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/documents/fy2024/adopted/volume1/Judicial%20Admin%20Program%20Area.pdf","ps":"https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/documents/fy2024/adopted/volume1/Public%20Safety%20Program%20Area.pdf","pw":"https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/documents/fy2024/adopted/volume1/Public%20Works%20Program%20Area.pdf","hw":"https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/documents/fy2024/adopted/volume1/Health%20and%20Welfare%20Program%20Area.pdf","pl":"https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/documents/fy2024/adopted/volume1/Parks%20Rec%20and%20Library%20Program%20Area.pdf","cd":"https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/documents/fy2024/adopted/volume1/Community%20Development%20Program%20Area.pdf","eb":"https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/documents/fy2024/adopted/volume1/89.pdf","rev":"https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/Documents/fy2024/adopted/overview/General%20Fund%20Revenue%20Overview.pdf","dis":"https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/Documents/fy2024/adopted/overview/General%20Fund%20Disbursement%20Overview.pdf"},"2025":{"le":"https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/Documents/fy2025/adopted/volume1/Legislative-Executive%20Functions%20Central%20Services%20Program%20Area.pdf","ja":"https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/Documents/fy2025/adopted/volume1/Judicial%20Admin%20Program%20Area.pdf","ps":"https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/Documents/fy2025/adopted/volume1/Public%20Safety%20Program%20Area.pdf","pw":"https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/Documents/fy2025/adopted/volume1/Public%20Works%20Program%20Area.pdf","hw":"https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/Documents/fy2025/adopted/volume1/Health%20and%20Welfare%20Program%20Area.pdf","pl":"https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/Documents/fy2025/adopted/volume1/Parks%20Rec%20and%20Library%20Program%20Area.pdf","cd":"https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/Documents/fy2025/adopted/volume1/Community%20Development%20Program%20Area.pdf","eb":"https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/documents/fy2025/adopted/volume1/89.pdf","rev":"https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/Documents/fy2025/adopted/overview/General%20Fund%20Revenue%20Overview.pdf","dis":"https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/Documents/fy2025/adopted/overview/General%20Fund%20Disbursement.pdf"},"2026":{"le":"https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/Documents/fy2026/adopted/volume1/Legislative-Executive%20Functions%20Central%20Services%20Program%20Area.pdf","ja":"https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/Documents/fy2026/adopted/volume1/Judicial%20Admin%20Program%20Area.pdf","ps":"https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/Documents/fy2026/adopted/volume1/Public%20Safety%20Program%20Area.pdf","pw":"https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/Documents/fy2026/adopted/volume1/Public%20Works%20Program%20Area.pdf","hw":"https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/Documents/fy2026/adopted/volume1/Health%20and%20Welfare%20Program%20Area.pdf","pl":"https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/Documents/fy2026/adopted/volume1/Parks%20Rec%20and%20Library%20Program%20Area.pdf","cd":"https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/Documents/fy2026/adopted/volume1/Community%20Development%20Program%20Area.pdf","eb":"https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/documents/fy2026/adopted/volume1/89.pdf","rev":"https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/documents/fy2026/adopted/overview/General%20Fund%20Revenue%20Overview.pdf","dis":"https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/Documents/fy2026/adopted/overview/General%20Fund%20Disbursement%20Overview.pdf"},"2027":{"le":"https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/documents/fy2027/adopted/volume1/Legislative-Executive%20Functions%20Central%20Services%20Program%20Area.pdf","ja":"https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/documents/fy2027/adopted/volume1/Judicial%20Admin%20Program%20Area.pdf","ps":"https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/documents/fy2027/adopted/volume1/Public%20Safety%20Program%20Area.pdf","pw":"https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/documents/fy2027/adopted/volume1/Public%20Works%20Program%20Area.pdf","hw":"https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/documents/fy2027/adopted/volume1/Health%20and%20Welfare%20Program%20Area.pdf","pl":"https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/documents/fy2027/adopted/volume1/Parks%20Rec%20and%20Library%20Program%20Area.pdf","cd":"https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/documents/fy2027/adopted/volume1/Community%20Development%20Program%20Area.pdf","eb":"https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/documents/fy2027/adopted/volume1/89.pdf","rev":"https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/documents/fy2027/adopted/overview/General%20Fund%20Revenue%20Overview.pdf","dis":"https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/documents/fy2027/adopted/overview/General%20Fund%20Disbursement%20Overview.pdf"}}};
+const {Y,RC,R,D,SUB,DOCS,CH}=DATA;
+const CK={schools:[['dis','Disbursement overview']],safety:[['ps','Public Safety summary']],health:[['hw','Health and Welfare summary']],benefits:[['eb','Employee Benefits']],debt:[['dis','Disbursement overview']],works:[['pw','Public Works summary']],parks:[['pl','Parks and Libraries summary']],courts:[['ja','Judicial Administration summary']],other:[['le','Central Services'],['cd','Community Development']]};
+const chap=(g,y)=>(CK[g.id]||[['rev','Revenue overview']]).map(([k,l])=>`<a href="${esc(CH[y][k])}" target="_blank" rel="noopener">${l}</a>`).join(' \u00b7 ');
+const CD=['#338ced','#e76624','#00a888','#d28e05','#e24d8b','#0aac23','#9887ef','#eb6263'],CL=['#257de0','#f47230','#00b894','#f2a600','#ee7fac','#008a17','#6a4ce2','#ec4647'],OTH='#8a96a3';
+const isDark=()=>{const t=document.documentElement.dataset.theme;return t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches)};
+let COL=isDark()?CD:CL;
+const SG=[
+ {id:'schools',name:'Schools',m:['Schools'],sub:'schools',note:"The county's transfer to Fairfax County Public Schools for operations, school debt service and school construction. The school system adopts its own, larger budget separately."},
+ {id:'safety',name:'Public safety',m:['Public Safety'],sub:'safety',note:'Police, Fire and Rescue, the Sheriff and smaller agencies such as emergency management, animal services and code compliance.'},
+ {id:'health',name:'Health & welfare',m:['Health and Welfare'],sub:'health',note:'Community Services Board, Family Services, Neighborhood and Community Services and the Health Department. The FY 2018 and FY 2019 charts split these agencies differently, so their lines shift in FY 2020 while the total does not.'},
+ {id:'benefits',name:'Employee benefits',short:'Benefits',m:['Nondepartmental','Nondepartmental (Fringe Benefits)'],note:'Benefits for county employees, such as retirement and health insurance, budgeted centrally rather than in each department. The county labels this Nondepartmental.'},
+ {id:'debt',name:'County debt',m:['County Debt'],note:"Debt service on the county's own bonds. School debt service is counted under Schools."},
+ {id:'works',name:'Public works',m:['Public Works'],sub:'works',note:'Facilities Management and other public works agencies.'},
+ {id:'parks',name:'Parks & libraries',m:['Parks and Libraries'],sub:'parks',note:'The Park Authority and the Public Library. In FY 2027 the park line includes park capital, which explains most of that year’s jump.'},
+ {id:'courts',name:'Courts',m:['Judicial Administration'],sub:'courts',note:"Judicial administration: the Circuit Court, the Sheriff's courthouse duties, the General District Court and the Commonwealth's Attorney."},
+ {id:'other',name:'Government, transportation & other',short:'Other',m:null,note:'Everything else: central services (technology, tax administration, finance), the Board and County Executive, community development and transportation including Metro, capital paydown, contributory agencies and reserves. The county regrouped these lines in FY 2021, so the parts change but the total stays comparable.'}];
+const RG=[
+ {id:'real-estate',name:'Real estate tax',short:'Real estate',m:['Real Estate Taxes'],note:'Tax on the assessed value of homes and commercial property: about two thirds of General Fund revenue every year.'},
+ {id:'personal-property',name:'Personal property tax',short:'Personal property',m:['Personal Property Taxes'],note:'Mostly the vehicle tax. Includes $211.3 million a year the state pays the county under the Personal Property Tax Relief Act of 1998.'},
+ {id:'local-taxes',name:'Other local taxes',short:'Local taxes',m:['Local Taxes'],sub:'local',note:'Sales tax, the business license (BPOL) tax, consumer utility taxes and others. A meals tax first appears in FY 2026.'},
+ {id:'state',name:'State aid',m:['Revenue from the Commonwealth'],note:'Revenue from the Commonwealth of Virginia, mainly for public assistance and law enforcement.'},
+ {id:'federal',name:'Federal aid',m:['Revenue from the Federal Government'],note:'Almost all of it is federal aid for social services.'},
+ {id:'charges',name:'Charges for services',short:'Charges',m:['Charges for Services'],note:'School-age child care (SACC) fees, ambulance transport fees, court clerk fees and others.'},
+ {id:'interest',name:'Interest & rents',short:'Interest',m:['Revenue from the Use of Money and Property'],note:'Mostly interest on invested county cash, so it rises and falls with interest rates.'},
+ {id:'r-other',name:'Permits, fines & other',short:'Other',m:null,note:'Permits and regulatory fees, fines and forfeitures, and other revenue. Building permit fees leave the General Fund in FY 2023, which explains that drop.'}];
+const paint=()=>{COL=isDark()?CD:CL;SG.forEach((g,i)=>{g.c=i<8?COL[i]:OTH;g.short=g.short||g.name});RG.forEach((g,i)=>{g.c=i<7?COL[i]:OTH;g.short=g.short||g.name})};paint();
+const YN={2021:'Revenue was held flat at the FY 2020 level as a COVID-19 precaution. The county also regrouped its spending areas this year, so changes from FY 2020 are shown only on the chart above, not in this list.',
+ 2023:'Building permit and inspection fees stop appearing in General Fund revenue, so permits and fees fall by about $42 million.',
+ 2024:'Budgeted interest earnings jump from $22 million to $127 million as interest rates climb.',
+ 2026:'A new meals tax adds $67.9 million to local taxes.',
+ 2027:'The meals tax roughly doubles to $135.8 million. Parks and libraries rise about 50% because park capital now sits in that area.'};
+const S={ca:2018,cb:2027,mode:'spend',year:2027,gid:'schools',rid:'real-estate',focus:false};
+const $=q=>document.querySelector(q);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fB=v=>'$'+(v/1e9).toFixed(2)+'B';
+const fM=v=>Math.abs(v)>=1e9?fB(v):'$'+(v/1e6).toFixed(1)+'M';
+const fS=v=>Math.abs(v)>=1e9?(v/1e9).toFixed(2)+'B':Math.round(v/1e6)+'M';
+const pc=(x,d=1)=>(x>=0?'+':'−')+Math.abs(x*100).toFixed(d)+'%';
+const sh=x=>(x*100).toFixed(1)+'%';
+const yi=y=>Y.indexOf(y);
+const ast=(g,y)=>S.mode==='spend'&&g.id==='parks'&&y===2027?'*':'';
+const PN='* FY 2027 parks spending includes park capital projects, which that year\u2019s budget moves into the Park Authority\u2019s General Fund line. Earlier years do not include them, so FY 2027 is not directly comparable.';
+const fn=on=>on?`<p class="hint" style="margin-top:12px">${PN}</p>`:'';
+const swatch=g=>`<span class="sw" style="background:${g.c}"></span>`,DEBT='';
+const G=()=>S.mode==='spend'?SG:RG;
+const gid=()=>S.mode==='spend'?S.gid:S.rid;
+const nat=i=>S.mode==='spend'?D[Y[i]]:RC.map((c,k)=>[c,R[Y[i]][k]]);
+const gOf=name=>G().find(g=>g.m&&g.m.includes(name))||G()[G().length-1];
+const gv=(g,i)=>nat(i).filter(([n])=>gOf(n)===g).reduce((a,[,v])=>a+v,0);
+const tot=i=>nat(i).reduce((a,[,v])=>a+v,0);
+const scheme=y=>y<=2020?0:1;
+const parts=(g,i)=>{if(g.sub){const s=SUB[g.sub];return s.n.map((n,k)=>[n,s.v[i][k]*1e6]).filter(p=>p[1]>0)}if(!g.m)return nat(i).filter(([n])=>gOf(n)===g);return []};
+const hx=h=>[1,3,5].map(k=>parseInt(h.slice(k,k+2),16));
+const mix=(a,b,t)=>{const A=hx(a),B=hx(b);return'#'+A.map((v,k)=>Math.round(v+(B[k]-v)*t).toString(16).padStart(2,'0')).join('')};
+const tints=(c,n)=>[c,mix(c,'#ffffff',.42),mix(c,'#0a2540',.45),mix(c,'#ffffff',.72),mix(c,'#0a2540',.7)].slice(0,n);
+const nice=v=>{const s=v>3e9?1e9:v>1e9?5e8:v>4e8?1e8:v>1e8?5e7:v>4e7?1e7:5e6;return Math.ceil(v/s)*s};
+const tick=v=>v>3e9?1e9:v>1e9?5e8:v>4e8?1e8:v>1e8?5e7:v>4e7?1e7:5e6;
+const lab=v=>v===0?'$0':v>=1e9?'$'+(v/1e9).toFixed(v%1e9?1:0)+'B':'$'+Math.round(v/1e6)+'M';
+
+function hero(){
+ const n=Y.length-1,a=tot(0),b=tot(n),p=tot(n-1),gs=G(),top=gs[0],sp=S.mode==='spend';
+ $('#h1').textContent=`General Fund ${sp?'spending':'revenue'} has grown ${Math.round((b/a-1)*100)}% since FY 2018, to ${fB(b)}`;
+ $('#lede').textContent=sp?'Adopted budgets from FY 2018 to FY 2027. Each bar is one year, split by area of spending; hover to read a year, click to open that year and that area below.':'Adopted budgets from FY 2018 to FY 2027. Each bar is one year, split by source of General Fund revenue; hover to read a year, click to open that year and that source below.';
+ const F=[[fB(b),`FY 2027 adopted ${sp?'spending':'revenue'}`],[pc(b/p-1),`change from FY 2026 (${b>p?'+':'−'}${fM(Math.abs(b-p))})`],[sh(gv(top,n)/b),`${sp?'goes to schools':'comes from real estate tax'} in FY 2027`],[((b/a)**(1/9)*100-100).toFixed(1)+'%','average yearly growth since FY 2018']];
+ $('#figs').innerHTML=F.map(([v,l])=>`<div class="fg"><b>${v}</b><span>${l}</span></div>`).join('');
+ $('#legend').innerHTML=gs.map(g=>`<button class="chip" data-g="${g.id}" aria-pressed="${S.focus&&g.id===gid()}"><span class="sw" style="background:${g.c}"></span>${esc(g.short)}</button>`).join('')+(S.focus?'<button class="chip" id="clr">Show all</button>':'');
+ $('#mSpend').setAttribute('aria-pressed',sp);$('#mRev').setAttribute('aria-pressed',!sp);
+}
+
+let geo=null;
+function drawMain(){
+ const s=$('#main'),W=s.clientWidth,H=s.clientHeight;if(!W)return;
+ const gs=G(),n=Y.length,small=W<600,m={l:small?56:58,r:small?24:178,t:12,b:30},iw=W-m.l-m.r,ih=H-m.t-m.b;
+ const T=Y.map((_,i)=>tot(i)),max=nice(Math.max(...T)),st=tick(max)*(small?2:1);
+ const bw=Math.min(64,iw/n*.68),x=i=>m.l+(i+.5)*iw/n,y=v=>m.t+ih*(1-v/max);
+ let cum=Y.map(()=>0),o='',bands=[];
+ for(let v=0;v<=max+1;v+=st)o+=`<line x1="${m.l}" x2="${m.l+iw}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${m.l-8}" y="${y(v)+4}" text-anchor="end">${lab(v)}</text>`;
+ o+=`<rect id="xh" y="${m.t}" height="${ih}" width="0" fill="#fff" opacity="0" rx="4"/>`;
+ gs.forEach(g=>{const lo=cum,hi=cum.map((c,i)=>c+gv(g,i));cum=hi;bands.push({g,lo,hi});const dim=S.focus&&g.id!==gid();
+  hi.forEach((v,i)=>{const h=y(lo[i])-y(v)-1.5;if(h>0)o+=`<rect x="${x(i)-bw/2}" y="${y(v)}" width="${bw}" height="${h}" fill="${g.c}" fill-opacity="${dim?.28:.92}"/>`})});
+ const xi=yi(S.year);
+ o+=`<rect x="${x(xi)-bw/2-3}" y="${y(T[xi])-3}" width="${bw+6}" height="${y(0)-y(T[xi])+3}" fill="none" stroke="var(--sky)" stroke-width="2" rx="3"/>`;
+ const step=iw/n<62?2:1;
+ Y.forEach((yr,i)=>{if((n-1-i)%step)return;o+=`<text x="${x(i)}" y="${H-8}" text-anchor="middle" class="${yr===S.year?'k':''}">${iw/n<62?"FY'"+String(yr).slice(2):'FY '+yr}</text>`});
+ if(!small){const L=bands.map(b=>({b,t:y((b.lo[n-1]+b.hi[n-1])/2)})).reverse();let prev=-1e9;
+  L.forEach(l=>{l.y=Math.max(l.t,prev+17);prev=l.y});const over=L[L.length-1].y-(m.t+ih-4);if(over>0)L.forEach(l=>l.y-=over);
+  L.forEach(l=>{const X=x(n-1)+bw/2;o+=`<path d="M${X+3},${l.t}L${X+10},${l.y}L${X+14},${l.y}" stroke="var(--line)" fill="none"/><text x="${X+18}" y="${l.y+4}" class="k">${esc(l.b.g.short)}${ast(l.b.g,Y[n-1])}</text><text x="${W-4}" y="${l.y+4}" text-anchor="end">${fS(l.b.hi[n-1]-l.b.lo[n-1])}</text>`})}
+ s.innerHTML=o;geo={m,iw,ih,max,n,bands,x,T,bw,W};
+}
+function hit(e){const s=$('#main'),r=s.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top,{m,iw,ih,max,n,bands}=geo;
+ const i=Math.max(0,Math.min(n-1,Math.floor((px-m.l)/(iw/n)))),v=max*(1-(py-m.t)/ih),b=bands.find(b=>v>=b.lo[i]&&v<b.hi[i]);return{i,px,py,b}}
+function tipMain(e){if(!geo)return;const{i,px,py,b}=hit(e),t=$('#tip'),T=geo.T[i];
+ const xh=$('#xh');if(xh){xh.setAttribute('x',geo.x(i)-geo.bw/2-6);xh.setAttribute('width',geo.bw+12);xh.setAttribute('opacity',.08)}
+ t.innerHTML=`<h4><span>FY ${Y[i]}</span><span>${fB(T)}</span></h4>`+geo.bands.slice().reverse().map(k=>{const v=k.hi[i]-k.lo[i];return`<div class="r${b&&k===b?' on':''}"><span class="sw" style="background:${k.g.c}"></span><span>${esc(k.g.short)}${ast(k.g,Y[i])}</span><span class="n">${fM(v)}${ast(k.g,Y[i])}</span><span class="s">${sh(v/T)}</span></div>`}).join('');
+ t.style.display='block';const tw=t.offsetWidth,th=t.offsetHeight,fw=$('#mfig').clientWidth;
+ t.style.left=(px>fw/2?Math.max(0,px-tw-14):Math.min(fw-tw,px+14))+'px';t.style.top=Math.max(0,Math.min(geo.m.t+geo.ih-th,py-th/2))+'px'}
+function hideTip(){$('#tip').style.display='none';const xh=$('#xh');if(xh)xh.setAttribute('opacity',0)}
+
+function yearPanel(){
+ const y=S.year,i=yi(y),sp=S.mode==='spend',T=tot(i),N=nat(i).slice().sort((a,b)=>b[1]-a[1]);
+ const cmp=i>0&&(!sp||scheme(y)===scheme(Y[i-1])),P=cmp?Object.fromEntries(nat(i-1)):{};
+ $('#yTitle').textContent=`FY ${y} ${sp?'spending':'revenue'} breakdown`;
+ $('#ychips').innerHTML=Y.map(v=>`<button class="yb" data-y="${v}" aria-pressed="${v===y}">FY ${v}</button>`).join('');
+ const Rv=RC.map((c,k)=>R[y][k]).reduce((a,b)=>a+b,0),Dv=D[y].reduce((a,[,v])=>a+v,0);
+ const F=[[fB(T),`total ${sp?'spending':'revenue'}, July ${y-1} to June ${y}`]];
+ if(i>0){const p=tot(i-1);F.push([pc(T/p-1),`from FY ${y-1} (${T>=p?'+':'−'}${fM(Math.abs(T-p))})`])}
+ F.push([(Rv-Dv>=0?'+':'−')+fM(Math.abs(Rv-Dv)),Rv-Dv>=0?'revenue above spending':'spending above revenue, covered by balances and transfers']);
+ $('#yfigs').innerHTML=F.map(([v,l])=>`<div class="fg"><b>${v}</b><span>${l}</span></div>`).join('');
+ $('#ynote').innerHTML=(YN[y]?`<p class="note">${esc(YN[y])}</p>`:'')+fn(y===2027&&S.mode==='spend');
+ const mx=N[0][1];
+ $('#yrows').innerHTML=`<div class="rh"><span></span><span>${sp?'Program area':'Source'}</span><span></span><span>Amount</span><span>Share</span><span>vs. FY ${y-1}</span></div>`+N.map(([n,v])=>{const g=gOf(n),p=P[n],c=cmp&&p>0?v/p-1:null;
+  return`<button class="row${g.id===gid()?' on':''}" data-g="${g.id}"><span class="sw" style="background:${g.c}"></span><span>${esc(n.replace('Fringe Benefits','Employee Benefits'))}${ast(g,y)}</span><span class="bar"><i style="width:${(v/mx*100).toFixed(1)}%;background:${g.c}"></i></span><span class="n">${fM(v)}</span><span class="n m">${sh(v/T)}</span><span class="n ${c==null?'m':c>=0?'up':'dn'}">${c==null?'–':pc(c)}</span></button>`}).join('');
+}
+
+let dgeo=null;
+function deptPanel(){
+ const gs=G(),g=gs.find(k=>k.id===gid()),n=Y.length,sp=S.mode==='spend';
+ const V=Y.map((_,i)=>gv(g,i)),Tt=Y.map((_,i)=>tot(i));
+ $('#dTitle').textContent=`${g.name}, FY 2018 to FY 2027`;
+ $('#dchips').innerHTML=gs.map(k=>`<button class="chip" data-g="${k.id}" aria-pressed="${k.id===g.id}"><span class="sw" style="background:${k.c}"></span>${esc(k.name)}</button>`).join('');
+ const F=[[fM(V[n-1])+ast(g,2027),`FY 2027 adopted`],[pc(V[n-1]/V[0]-1,0),`since FY 2018 (${V[n-1]>=V[0]?'+':'−'}${fM(Math.abs(V[n-1]-V[0]))})`],[((V[n-1]/V[0])**(1/9)*100-100).toFixed(1)+'%','average yearly growth'],[sh(V[n-1]/Tt[n-1]),`of all ${sp?'spending':'revenue'} in FY 2027 (${sh(V[0]/Tt[0])} in FY 2018)`]];
+ $('#dfigs').innerHTML=F.map(([v,l])=>`<div class="fg"><b>${v}</b><span>${l}</span></div>`).join('');
+ $('#dnote').textContent=g.note;
+ $('#dfoot').innerHTML=fn(!!ast(g,2027));
+ const i=yi(S.year),pt=parts(g,i);
+ $('#pTitle').textContent=pt.length?`Inside ${g.short==='Other'?'this area':g.short.toLowerCase()} in FY ${S.year}`:'';
+ $('#chap').innerHTML=`Read the FY ${S.year} chapter: ${chap(g,S.year)}`;
+ $('#parts').innerHTML=pt.slice().sort((a,b)=>b[1]-a[1]).map(([nm,v])=>`<li><span>${esc(nm)}${nm==='Park Authority'?ast(g,S.year):''}</span><b>${fM(v)}</b></li>`).join('');
+ $('#dtab').innerHTML=`<thead><tr><th>Fiscal year</th><th class="n">Amount</th><th class="n">Change</th><th class="n">Share of total</th><th>Budget chapter (PDF)</th></tr></thead><tbody>`+Y.map((yr,k)=>[yr,k]).reverse().map(([yr,k])=>`<tr class="${yr===S.year?'on':''}"><td>FY ${yr}</td><td class="n">${fM(V[k])}${ast(g,yr)}</td><td class="n ${k&&V[k]>=V[k-1]?'up':k?'dn':''}">${k&&V[k-1]>0?pc(V[k]/V[k-1]-1):'–'}</td><td class="n">${sh(V[k]/Tt[k])}</td><td>${chap(g,yr)}</td></tr>`).join('')+'</tbody>';
+ drawDept();
+}
+function drawDept(){
+ const s=$('#dsvg'),W=s.clientWidth,H=s.clientHeight;if(!W)return;
+ const g=G().find(k=>k.id===gid()),n=Y.length,small=W<520,m={l:small?44:54,r:8,t:22,b:28},iw=W-m.l-m.r,ih=H-m.t-m.b;
+ const useParts=!!g.sub,names=useParts?SUB[g.sub].n:[],cols=tints(g.c,names.length||1);
+ const V=Y.map((_,i)=>gv(g,i)),max=nice(Math.max(...V)),st=tick(max),bw=Math.min(54,iw/n*.62),x=i=>m.l+(i+.5)*iw/n,y=v=>m.t+ih*(1-v/max);
+ let o='';for(let v=0;v<=max+1;v+=st)o+=`<line x1="${m.l}" x2="${m.l+iw}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${m.l-8}" y="${y(v)+4}" text-anchor="end">${lab(v)}</text>`;
+ Y.forEach((yr,i)=>{let c=0;const P=useParts?SUB[g.sub].v[i].map(v=>v*1e6):[V[i]],sc=useParts?V[i]/P.reduce((a,b)=>a+b,0):1;
+  P.forEach((v,k)=>{v*=sc;if(v<=0)return;const y0=y(c),y1=y(c+v);c+=v;o+=`<rect x="${x(i)-bw/2}" y="${y1}" width="${bw}" height="${Math.max(0,y0-y1-1.5)}" fill="${cols[k]}" ${yr===S.year?'':'opacity=".85"'}/>`});
+  if(yr===S.year)o+=`<rect x="${x(i)-bw/2-3}" y="${y(V[i])-3}" width="${bw+6}" height="${y(0)-y(V[i])+3}" fill="none" stroke="var(--sky)" stroke-width="2" rx="3"/>`;
+  if(!small||i===0||i===n-1||yr===S.year)o+=`<text x="${x(i)}" y="${y(V[i])-8}" text-anchor="middle" class="${yr===S.year?'k':''}">${fS(V[i])}${ast(g,yr)}</text>`;
+  if(!small||i%2===0||i===n-1)o+=`<text x="${x(i)}" y="${H-8}" text-anchor="middle" class="${yr===S.year?'k':''}">${small?"'"+String(yr).slice(2):'FY '+String(yr).slice(2)}</text>`});
+ s.innerHTML=o;dgeo={m,iw,n};
+ $('#dleg').innerHTML=useParts?names.map((nm,k)=>`<span><span class="sw" style="background:${cols[k]}"></span>${esc(nm)}</span>`).join(''):'';
+}
+function tipDept(e){if(!dgeo)return;const s=$('#dsvg'),r=s.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top,{m,iw,n}=dgeo;
+ const i=Math.floor((px-m.l)/(iw/n));const t=$('#dtip');if(i<0||i>=n){t.style.display='none';return}
+ const g=G().find(k=>k.id===gid()),v=gv(g,i),pt=parts(g,i),cols=tints(g.c,g.sub?SUB[g.sub].n.length:1);
+ t.innerHTML=`<h4><span>FY ${Y[i]}</span><span>${fM(v)}</span></h4>`+pt.map(([nm,pv])=>{const k=g.sub?SUB[g.sub].n.indexOf(nm):-1;return`<div class="r"><span class="sw" style="background:${k<0?'transparent':cols[k]}"></span><span>${esc(nm)}</span><span class="n">${fM(pv)}</span><span class="s"></span></div>`}).join('');
+ t.style.display='block';const tw=t.offsetWidth,fw=$('#dfig').clientWidth;t.style.left=(px>fw/2?Math.max(0,px-tw-14):Math.min(fw-tw,px+14))+'px';t.style.top=Math.max(0,py-t.offsetHeight-10)+'px'}
+
+function docs(){
+ const H=['Overview','Vol. 1 General Fund','Vol. 2 Capital &amp; other funds','CIP','Revenue chart','Spending chart'];
+ $('#docs').innerHTML=`<thead><tr><th>Fiscal year</th>${H.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>`+Y.slice().reverse().map(y=>`<tr class="${y===S.year?'on':''}"><td><button class="yl" data-y="${y}">FY ${y}</button></td>${DOCS[y].map((u,k)=>`<td><a href="${esc(u)}" target="_blank" rel="noopener">${/\.pdf$/i.test(u)?'PDF':'County page'}</a></td>`).join('')}</tr>`).join('')+'</tbody>';
+}
+
+function compare(){
+ const A=S.ca,B=S.cb,ia=yi(A),ib=yi(B),gs=G(),V=(g,i)=>gv(g,i),sp=S.mode==='spend'?['spending','Spending','Department']:['revenue','Revenue','Source'];
+ const opt=v=>Y.map(y=>`<option value="${y}"${y===v?' selected':''}>FY ${y}</option>`).join('');
+ $('#cA').innerHTML=opt(A);$('#cB').innerHTML=opt(B);
+ const R=gs.map(g=>{const a=V(g,ia),b=V(g,ib);return{g,a,b,d:b-a}}).sort((p,q)=>q.d-p.d);
+ const TA=R.reduce((s,r)=>s+r.a,0),TB=R.reduce((s,r)=>s+r.b,0),TD=TB-TA;
+ $('#cTitle').textContent=`FY ${A} vs. FY ${B}: ${sp[0]} ${TD>=0?'up':'down'} ${fM(Math.abs(TD))}`;
+ const F=[[fM(TA),`FY ${A} ${sp[0]}`],[fM(TB),`FY ${B} ${sp[0]}`],[(TD>=0?'+':'\u2212')+fM(Math.abs(TD)),'change in dollars'],[TA?pc(TB/TA-1):'\u2013','change in percent']];
+ $('#cfigs').innerHTML=F.map(([v,l])=>`<div class="fg"><b>${v}</b><span>${l}</span></div>`).join('');
+ const xp=S.mode==='spend'&&Math.max(A,B)>=2027,up=R.filter(r=>r.a>0&&!(xp&&r.g.id==='parks')).sort((p,q)=>(q.b/q.a)-(p.b/p.a))[0];
+ $('#cnote').textContent=A===B?'Pick two different years to compare.':(TD>0?`The largest share of the ${fM(TD)} increase, ${sh(R[0].d/TD)}, is in ${R[0].g.name}. ${up.g.name} grew fastest, ${pc(up.b/up.a-1,0)}${xp?', not counting parks & libraries (see the note below)':''}.`:`${sp[1]} fell by ${fM(-TD)}; the largest drop is in ${R[R.length-1].g.name} (\u2212${fM(-R[R.length-1].d)}).`);
+ $('#cfoot').innerHTML=fn(S.mode==='spend'&&(A===2027||B===2027));
+ const pos=Math.max(0,...R.map(r=>r.d)),neg=Math.max(0,...R.map(r=>-r.d)),span=pos+neg||1,z=neg/span*100;
+ const bar=(d,c)=>{const w=Math.abs(d)/span*100;return`<span class="dv"><b style="left:${z}%"></b><i style="left:${d>=0?z:z-w}%;width:${w}%;background:${c}"></i></span>`};
+ $('#crows').innerHTML=`<div class="crh"><span></span><span>${sp[2]}</span><span>FY ${A}</span><span>FY ${B}</span><span>Dollar change</span><span>$ change</span><span>% change</span></div>`+R.map(r=>`<button class="crow" data-g="${r.g.id}" data-c="1">${swatch(r.g)}<span>${esc(r.g.name)}${ast(r.g,A)||ast(r.g,B)}</span><span class="n" data-l="FY ${A}">${fM(r.a)}${ast(r.g,A)}</span><span class="n" data-l="FY ${B}">${fM(r.b)}${ast(r.g,B)}</span>${bar(r.d,r.g.debt?DEBT:r.g.c)}<span class="n ${r.d>=0?'up':'dn'}">${r.d>=0?'+':'\u2212'}${fM(Math.abs(r.d))}</span><span class="n ${r.d>=0?'up':'dn'}">${r.a>0?pc(r.d/r.a):'new'}</span></button>`).join('')+`<div class="crow t"><span></span><span>Total</span><span class="n" data-l="FY ${A}">${fM(TA)}</span><span class="n" data-l="FY ${B}">${fM(TB)}</span><span></span><span class="n">${TD>=0?'+':'\u2212'}${fM(Math.abs(TD))}</span><span class="n">${TA?pc(TD/TA):''}</span></div>`;
+}
+function setCmp(a,b){S.ca=a;S.cb=b;history.replaceState(null,'','#compare-'+a+'-'+b);render()}
+$('#cA').onchange=e=>setCmp(+e.target.value,S.cb);
+$('#cB').onchange=e=>setCmp(S.ca,+e.target.value);
+$('#cSwap').onclick=()=>setCmp(S.cb,S.ca);
+
+function render(){hero();drawMain();yearPanel();compare();deptPanel();docs()}
+function setYear(y,hash){S.year=y;if(hash)history.replaceState(null,'','#fy'+y);render()}
+function setGroup(id,focus){if(S.mode==='spend')S.gid=id;else S.rid=id;if(focus)S.focus=true;history.replaceState(null,'','#'+id);render()}
+function fromHash(){const h=location.hash.slice(1);let m;
+ if((m=h.match(/^compare-(\d{4})-(\d{4})$/))&&Y.includes(+m[1])&&Y.includes(+m[2])){S.ca=+m[1];S.cb=+m[2]}
+ else if((m=h.match(/^fy(\d{4})$/))&&Y.includes(+m[1]))S.year=+m[1];
+ else if(SG.some(g=>g.id===h)){S.mode='spend';S.gid=h}
+ else if(RG.some(g=>g.id===h)){S.mode='rev';S.rid=h}}
+
+const main=$('#main');
+main.addEventListener('pointermove',tipMain);main.addEventListener('pointerleave',hideTip);
+main.addEventListener('click',e=>{if(!geo)return;const{i,b}=hit(e);S.year=Y[i];if(b){if(S.mode==='spend')S.gid=b.g.id;else S.rid=b.g.id}history.replaceState(null,'','#fy'+S.year);render();$('#by-year').scrollIntoView()});
+$('#dsvg').addEventListener('pointermove',tipDept);$('#dsvg').addEventListener('pointerleave',()=>$('#dtip').style.display='none');
+$('#dsvg').addEventListener('click',e=>{if(!dgeo)return;const r=e.currentTarget.getBoundingClientRect(),i=Math.floor((e.clientX-r.left-dgeo.m.l)/(dgeo.iw/dgeo.n));if(i>=0&&i<dgeo.n)setYear(Y[i])});
+$('#mSpend').onclick=()=>{S.mode='spend';S.focus=false;render()};
+$('#mRev').onclick=()=>{S.mode='rev';S.focus=false;render()};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.id==='clr'){S.focus=false;render();return}
+ if(b.dataset.y){setYear(+b.dataset.y,true);if(b.classList.contains('yl'))$('#by-year').scrollIntoView();return}
+ if(b.dataset.g){const inLegend=!!b.closest('#legend');if(inLegend&&S.focus&&b.dataset.g===gid()){S.focus=false;render();return}setGroup(b.dataset.g,inLegend);if(b.classList.contains('row')||b.dataset.c)$('#by-department').scrollIntoView()}});
+window.addEventListener('hashchange',()=>{fromHash();render()});
+const ro=new ResizeObserver(()=>{drawMain();drawDept()});ro.observe($('#mfig'));ro.observe($('#dfig'));
+const retheme=()=>{paint();render()};matchMedia('(prefers-color-scheme: dark)').addEventListener('change',retheme);
+const tmo=new MutationObserver(retheme);tmo.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+fromHash();render();
+}
+</script>
+</body>
+</html>

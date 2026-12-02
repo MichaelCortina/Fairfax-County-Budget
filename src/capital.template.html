@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fairfax Capital Budget</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;700&display=swap" rel="stylesheet">
+/*CSS*/
+</head>
+<body>
+/*NAV*/
+
+<header class="band" id="top"><div class="wrap">
+ <h1 id="h1">Fairfax County's capital construction budget over ten years</h1>
+ <p class="lede" id="lede">Adopted capital construction budgets from FY 2018 to FY 2027.</p>
+ <div class="figs" id="figs"></div>
+ <div class="ctl">
+  <div class="seg" role="group" aria-label="Show"><button id="mUse" aria-pressed="true">Projects</button><button id="mSrc" aria-pressed="false">Funding sources</button></div>
+  <button class="chip" id="debt" aria-pressed="false"><span class="sw hatch"></span>Include debt service</button>
+ </div>
+ <div class="legend" id="legend" style="margin-bottom:10px"></div>
+ <div class="fig" id="mfig"><svg id="main" role="img" aria-label="Stacked bar chart of the capital construction budget by category, FY 2018 to FY 2027"></svg><div class="tip" id="tip"></div></div>
+ <p class="hint">Hover or tap for each year's values. Click a bar to load that year and that category in the sections below.</p>
+</div></header>
+
+<section class="band" id="by-year"><div class="wrap">
+ <h2 id="yTitle">FY 2027</h2>
+ <div class="chips" id="ychips" role="group" aria-label="Fiscal year"></div>
+ <div class="two">
+  <div><div class="figs" id="yfigs" style="grid-template-columns:repeat(auto-fit,minmax(9em,1fr));margin-top:4px"></div><div id="ynote"></div></div>
+  <div><div class="rows" id="yrows"></div></div>
+ </div>
+</div></section>
+
+<section class="band" id="by-category"><div class="wrap">
+ <h2 id="dTitle">School construction</h2>
+ <div class="chips" id="dchips" role="group" aria-label="Category"></div>
+ <div class="two">
+  <div><div class="figs" id="dfigs" style="grid-template-columns:repeat(auto-fit,minmax(9em,1fr));margin-top:4px"></div><p class="note" id="dnote"></p><h3 id="pTitle" style="font-weight:500;font-size:16px;margin:22px 0 0"></h3><ul class="parts" id="parts"></ul><p class="hint" id="chap" style="margin-top:14px"></p></div>
+  <div><div class="fig" id="dfig"><svg id="dsvg" role="img" aria-label="Category funding by year"></svg><div class="tip" id="dtip"></div></div><div class="leg2" id="dleg"></div>
+   <div class="scroll" style="margin-top:18px"><table id="dtab"></table></div></div>
+ </div>
+</div></section>
+
+<section class="band" id="compare"><div class="wrap">
+ <h2 id="cTitle">Compare two years</h2>
+ <div class="ctl" style="margin-top:18px"><label class="sel">From <select id="cA"></select></label><label class="sel">To <select id="cB"></select></label><button class="chip" id="cSwap" style="border-color:var(--line)">Swap</button></div>
+ <div class="figs" id="cfigs"></div>
+ <p class="note" id="cnote" style="margin:0 0 20px"></p>
+ <div id="crows"></div>
+ <p class="hint">Sorted by dollar change. Click a category to see its full ten-year trend.</p>
+</div></section>
+<section class="band" id="documents"><div class="wrap">
+ <h2>Capital budget documents by year</h2>
+ <p class="lede">The Capital Projects Overview in each year's Overview volume is where every figure on this page comes from. Volume 2 holds the capital project funds in detail, and the Capital Improvement Program (CIP) sets out the five-year plan the budget year belongs to.</p>
+ <div class="scroll" style="margin-top:20px"><table class="docs" id="docs"></table></div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+ <p>Figures are the adopted capital construction program from each year's Capital Projects Overview, not year-end spending. "Projects" excludes debt service unless debt service is switched on; with it, the total matches the county's "total capital program".</p>
+ <p>The Northern Virginia Regional Park Authority (NOVA Parks) contribution is counted under Other projects. For FY 2024 the county's chart prints $19,177,615 for commitments and maintenance while its text and totals use $19,477,615; this page uses the figure that adds up.</p>
+ <p>An independent explainer, not an official Fairfax County website.</p>
+</div></footer>
+
+<script>
+{
+const DATA=/*DATA*/null;
+const {Y,EX,SRC,SUM,SB,CPO,DOCS}=DATA;
+const CD=['#338ced','#e76624','#00a888','#d28e05','#e24d8b','#0aac23','#9887ef','#eb6263'],CL=['#257de0','#f47230','#00b894','#f2a600','#ee7fac','#008a17','#6a4ce2','#ec4647'],OTH='#8a96a3',DEBT='var(--hatchfg)';
+const isDark=()=>{const t=document.documentElement.dataset.theme;return t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches)};
+let COL=isDark()?CD:CL;
+const EG=[
+ {id:'schools',name:'School construction',short:'Schools',v:i=>EX[i][0],parts:i=>[['Bond-financed',SB[i]],['Other school funding',EX[i][0]-SB[i]]],note:'Construction and renovation for Fairfax County Public Schools, financed mostly with general obligation bonds the county sells for the school system.'},
+ {id:'wastewater',name:'Wastewater (sewers)',short:'Wastewater',v:i=>EX[i][1],note:'Sewer system construction, paid from sewer service charges and fees rather than taxes. It swings more than any other category and drives most of the year-to-year change in the total. Called Sewer Construction before FY 2025.'},
+ {id:'stormwater',name:'Stormwater',short:'Stormwater',v:i=>EX[i][2],note:'Stormwater management projects, paid from the stormwater service district levy on real estate.'},
+ {id:'transportation',name:'Transportation (C&I tax)',short:'Transportation',v:i=>EX[i][3],note:'Road, transit and pedestrian projects paid from the commercial and industrial (C&I) real estate tax for transportation.'},
+ {id:'metro',name:'Metro construction',short:'Metro',v:i=>EX[i][4],note:"The county's share of Metro's capital program, financed with general obligation bonds."},
+ {id:'housing',name:'Affordable housing',short:'Housing',v:i=>EX[i][5],note:'Affordable housing development and investment, paid from the share of the real estate tax set aside for housing.'},
+ {id:'county-projects',name:'County projects (General Fund)',short:'County projects',v:i=>EX[i][6]+EX[i][7],parts:i=>[['Commitments, contributions & maintenance',EX[i][6]],['Paydown projects',EX[i][7]]],note:'Capital work paid directly from the General Fund: required payments and contributions, facility and park maintenance, and one-time "paydown" projects paid in cash instead of borrowing.'},
+ {id:'other-projects',name:'Other projects',short:'Other',v:i=>EX[i][8]+EX[i][9],parts:i=>[['NOVA Parks contribution (bonds)',EX[i][8]],['Other projects',EX[i][9]]],note:'Everything else, including the NOVA Parks capital contribution, which was bond-funded through FY 2024.'}];
+const SG=[
+ {id:'bonds',name:'General obligation bonds',short:'Bonds',v:i=>SRC[i][0],parts:i=>[['School construction',SB[i]],['Metro',EX[i][4]],['NOVA Parks',EX[i][8]]],note:'Bonds voters approve in referendums and the county repays from the General Fund. School bonds were $180 million a year from FY 2019 to FY 2023 and are $230 million a year from FY 2025.'},
+ {id:'sewer-revenue',name:'Sewer revenue',short:'Sewer revenue',v:i=>SRC[i][1],note:'Sewer service charges and availability fees, which pay for wastewater construction. Called Wastewater Management from FY 2025.'},
+ {id:'stormwater-levy',name:'Stormwater service district',short:'Stormwater levy',v:i=>SRC[i][2],note:'The stormwater service district levy on real estate.'},
+ {id:'ci-tax',name:'Commercial & industrial tax',short:'C&I tax',v:i=>SRC[i][3],note:'The commercial and industrial real estate tax for transportation.'},
+ {id:'housing-tax',name:'Affordable housing real estate tax',short:'Housing tax',v:i=>SRC[i][4],note:'The share of the real estate tax set aside for affordable housing.'},
+ {id:'general-fund',name:'General Fund',short:'General Fund',v:i=>SRC[i][5],parts:i=>[['Commitments, contributions & maintenance',EX[i][6]],['Paydown projects',EX[i][7]]],note:'Cash from the General Fund, the same budget shown on the General Fund page.'},
+ {id:'other-sources',name:'Other sources',short:'Other',v:i=>SRC[i][6],note:'Other funding, such as state and federal aid, developer contributions and fund balances.'}];
+const paint=()=>{COL=isDark()?CD:CL;EG.forEach((g,i)=>g.c=i<7?COL[i]:OTH);SG.forEach((g,i)=>g.c=i<6?COL[i]:OTH)};paint();
+const DG={id:'debt-service',name:'Debt service',short:'Debt service',v:i=>SUM[i][1],c:DEBT,debt:true,note:'Payments on bonds already sold, for both schools and county projects, mostly from the General Fund. Adding it to project funding gives the "total capital program" the county reports.'};
+const YN={2020:'Wastewater funding nearly triples, from $70.0 million to $196.5 million.',
+ 2021:'Wastewater rises again to $255.7 million, and Metro construction to $38 million.',
+ 2022:'Wastewater falls back to $86 million, so the capital total drops 21%.',
+ 2023:'Affordable housing funding almost doubles, to $35.4 million.',
+ 2024:'Wastewater reaches $300 million and school construction bonds rise to $205 million, lifting the capital total 46%.',
+ 2025:'School construction bonds rise to $230 million a year. The NOVA Parks contribution is no longer shown as bond-funded.',
+ 2026:'Wastewater funding of $328.5 million makes this the largest capital year in the series.',
+ 2027:'Wastewater falls to $80 million, so the capital total drops 24%; paydown projects double to $17.6 million.'};
+const S={ca:2018,cb:2027,mode:'use',debt:false,year:2027,eid:'schools',sid:'bonds',focus:false};
+const $=q=>document.querySelector(q);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fB=v=>'$'+(v/1e9).toFixed(2)+'B';
+const fM=v=>Math.abs(v)>=1e9?fB(v):'$'+(v/1e6).toFixed(1)+'M';
+const fS=v=>Math.abs(v)>=1e9?(v/1e9).toFixed(2)+'B':Math.round(v/1e6)+'M';
+const pc=(x,d=1)=>(x>=0?'+':'−')+Math.abs(x*100).toFixed(d)+'%';
+const sh=x=>(x*100).toFixed(1)+'%';
+const yi=y=>Y.indexOf(y);
+const G=()=>S.mode==='use'?EG:SG;
+const L=()=>S.debt?[...G(),DG]:G();
+const all=()=>[...G(),DG];
+const gid=()=>S.mode==='use'?S.eid:S.sid;
+const cur=()=>all().find(g=>g.id===gid())||G()[0];
+const tot=i=>L().reduce((a,g)=>a+g.v(i),0);
+const hx=h=>[1,3,5].map(k=>parseInt(h.slice(k,k+2),16));
+const mix=(a,b,t)=>{const A=hx(a),B=hx(b);return'#'+A.map((v,k)=>Math.round(v+(B[k]-v)*t).toString(16).padStart(2,'0')).join('')};
+const tints=(c,n)=>[c,mix(c,'#ffffff',.42),mix(c,'#0a2540',.45)].slice(0,n);
+const tick=v=>v>3e9?1e9:v>1.2e9?5e8:v>6e8?2e8:v>2.5e8?1e8:v>1e8?5e7:v>4e7?1e7:5e6;
+const nice=v=>{const s=tick(v);return Math.ceil(v/s)*s};
+const lab=v=>v===0?'$0':v>=1e9?'$'+(v/1e9).toFixed(v%1e9?1:0)+'B':'$'+Math.round(v/1e6)+'M';
+const fill=g=>g.debt?'url(#hatch)':g.c;
+const swatch=g=>g.debt?'<span class="sw hatch"></span>':`<span class="sw" style="background:${g.c}"></span>`;
+const HATCH=`<defs><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="var(--hatchbg)"/><line x1="0" y1="0" x2="0" y2="7" stroke="${DEBT}" stroke-width="3"/></pattern></defs>`;
+
+function hero(){
+ const n=Y.length-1,a=tot(0),b=tot(n),p=tot(n-1),u=S.mode==='use';
+ $('#h1').textContent=S.debt?`The total capital program, with debt service, has grown ${Math.round((b/a-1)*100)}% since FY 2018, to ${fM(b)}`:`Capital construction funding has grown ${Math.round((b/a-1)*100)}% since FY 2018, to ${fM(b)}`;
+ $('#lede').textContent=u?'Adopted capital construction budgets from FY 2018 to FY 2027, by type of project. Wastewater funding swings by hundreds of millions of dollars from year to year; school construction is the steady base.':'Adopted capital construction budgets from FY 2018 to FY 2027, by where the money comes from. Bonds carry schools and Metro; dedicated taxes and fees pay for sewers, stormwater, transportation and housing.';
+ const top=u?EG[0]:SG[0],ds=SUM[n][1];
+ const F=[[fM(b),`FY 2027 ${S.debt?'capital program with debt service':'capital construction'}`],[pc(b/p-1),`change from FY 2026 (${b>=p?'+':'−'}${fM(Math.abs(b-p))})`],[sh(top.v(n)/G().reduce((a,g)=>a+g.v(n),0)),`of FY 2027 project funding ${u?'goes to school construction':'comes from bonds'}`],S.debt?[fM(G().reduce((a,g)=>a+g.v(n),0)),'for projects, before debt service']:[fM(ds),'more in debt service on past bonds, FY 2027']];
+ $('#figs').innerHTML=F.map(([v,l])=>`<div class="fg"><b>${v}</b><span>${l}</span></div>`).join('');
+ $('#legend').innerHTML=L().map(g=>`<button class="chip" data-g="${g.id}" aria-pressed="${S.focus&&g.id===gid()}">${swatch(g)}${esc(g.short)}</button>`).join('')+(S.focus?'<button class="chip" id="clr">Show all</button>':'');
+ $('#mUse').setAttribute('aria-pressed',u);$('#mSrc').setAttribute('aria-pressed',!u);$('#debt').setAttribute('aria-pressed',S.debt);
+}
+
+let geo=null;
+function drawMain(){
+ const s=$('#main'),W=s.clientWidth,H=s.clientHeight;if(!W)return;
+ const gs=L(),n=Y.length,small=W<600,m={l:small?56:58,r:small?24:186,t:12,b:30},iw=W-m.l-m.r,ih=H-m.t-m.b;
+ const T=Y.map((_,i)=>tot(i)),max=nice(Math.max(...T)),st=tick(max)*(small?2:1);
+ const bw=Math.min(64,iw/n*.68),x=i=>m.l+(i+.5)*iw/n,y=v=>m.t+ih*(1-v/max);
+ let cum=Y.map(()=>0),o=HATCH,bands=[];
+ for(let v=0;v<=max+1;v+=st)o+=`<line x1="${m.l}" x2="${m.l+iw}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${m.l-8}" y="${y(v)+4}" text-anchor="end">${lab(v)}</text>`;
+ o+=`<rect id="xh" y="${m.t}" height="${ih}" width="0" fill="#fff" opacity="0" rx="4"/>`;
+ gs.forEach(g=>{const lo=cum,hi=cum.map((c,i)=>c+g.v(i));cum=hi;bands.push({g,lo,hi});const dim=S.focus&&g.id!==gid();
+  hi.forEach((v,i)=>{const h=y(lo[i])-y(v)-1.5;if(h>0)o+=`<rect x="${x(i)-bw/2}" y="${y(v)}" width="${bw}" height="${h}" fill="${fill(g)}" fill-opacity="${dim?.28:.92}"/>`})});
+ const xi=yi(S.year);
+ o+=`<rect x="${x(xi)-bw/2-3}" y="${y(T[xi])-3}" width="${bw+6}" height="${y(0)-y(T[xi])+3}" fill="none" stroke="var(--sky)" stroke-width="2" rx="3"/>`;
+ const step=iw/n<62?2:1;
+ Y.forEach((yr,i)=>{if((n-1-i)%step)return;o+=`<text x="${x(i)}" y="${H-8}" text-anchor="middle" class="${yr===S.year?'k':''}">${iw/n<62?"FY'"+String(yr).slice(2):'FY '+yr}</text>`});
+ if(!small){const Lb=bands.map(b=>({b,t:y((b.lo[n-1]+b.hi[n-1])/2)})).reverse();let prev=-1e9;
+  Lb.forEach(l=>{l.y=Math.max(l.t,prev+17);prev=l.y});const over=Lb[Lb.length-1].y-(m.t+ih-4);if(over>0)Lb.forEach(l=>l.y-=over);
+  Lb.forEach(l=>{const X=x(n-1)+bw/2;o+=`<path d="M${X+3},${l.t}L${X+10},${l.y}L${X+14},${l.y}" stroke="var(--line)" fill="none"/><text x="${X+18}" y="${l.y+4}" class="k">${esc(l.b.g.short)}</text><text x="${W-4}" y="${l.y+4}" text-anchor="end">${fS(l.b.hi[n-1]-l.b.lo[n-1])}</text>`})}
+ s.innerHTML=o;geo={m,iw,ih,max,n,bands,x,T,bw};
+}
+function hit(e){const s=$('#main'),r=s.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top,{m,iw,ih,max,n,bands}=geo;
+ const i=Math.max(0,Math.min(n-1,Math.floor((px-m.l)/(iw/n)))),v=max*(1-(py-m.t)/ih),b=bands.find(b=>v>=b.lo[i]&&v<b.hi[i]);return{i,px,py,b}}
+function tipMain(e){if(!geo)return;const{i,px,py,b}=hit(e),t=$('#tip'),T=geo.T[i];
+ const xh=$('#xh');if(xh){xh.setAttribute('x',geo.x(i)-geo.bw/2-6);xh.setAttribute('width',geo.bw+12);xh.setAttribute('opacity',.08)}
+ t.innerHTML=`<h4><span>FY ${Y[i]}</span><span>${fM(T)}</span></h4>`+geo.bands.slice().reverse().map(k=>{const v=k.hi[i]-k.lo[i];return`<div class="r${b&&k===b?' on':''}">${k.g.debt?'<span class="sw hatch"></span>':`<span class="sw" style="background:${k.g.c}"></span>`}<span>${esc(k.g.short)}</span><span class="n">${fM(v)}</span><span class="s">${sh(v/T)}</span></div>`}).join('');
+ t.style.display='block';const tw=t.offsetWidth,th=t.offsetHeight,fw=$('#mfig').clientWidth;
+ t.style.left=(px>fw/2?Math.max(0,px-tw-14):Math.min(fw-tw,px+14))+'px';t.style.top=Math.max(0,Math.min(geo.m.t+geo.ih-th,py-th/2))+'px'}
+function hideTip(){$('#tip').style.display='none';const xh=$('#xh');if(xh)xh.setAttribute('opacity',0)}
+
+function yearPanel(){
+ const y=S.year,i=yi(y),u=S.mode==='use',T=tot(i),N=L().map(g=>[g,g.v(i)]).sort((a,b)=>b[1]-a[1]);
+ $('#yTitle').textContent=`FY ${y} capital ${u?'projects':'funding sources'}`;
+ $('#ychips').innerHTML=Y.map(v=>`<button class="yb" data-y="${v}" aria-pressed="${v===y}">FY ${v}</button>`).join('');
+ const cap=SUM[i][2],ds=SUM[i][1];
+ const F=[[fM(cap),`capital construction, July ${y-1} to June ${y}`]];
+ if(i>0){const p=SUM[i-1][2];F.push([pc(cap/p-1),`from FY ${y-1} (${cap>=p?'+':'−'}${fM(Math.abs(cap-p))})`])}
+ F.push([fM(ds),'debt service on past bonds'],[fM(SUM[i][0]),'total capital program']);
+ $('#yfigs').innerHTML=F.map(([v,l])=>`<div class="fg"><b>${v}</b><span>${l}</span></div>`).join('');
+ $('#ynote').innerHTML=YN[y]?`<p class="note">${esc(YN[y])}</p>`:'';
+ const mx=N[0][1];
+ $('#yrows').innerHTML=`<div class="rh"><span></span><span>${u?'Project type':'Source'}</span><span></span><span>Amount</span><span>Share</span><span>vs. FY ${y-1}</span></div>`+N.map(([g,v])=>{const p=i>0?g.v(i-1):0,c=i>0&&p>0?v/p-1:null;
+  return`<button class="row${g.id===gid()?' on':''}" data-g="${g.id}">${g.debt?'<span class="sw hatch"></span>':`<span class="sw" style="background:${g.c}"></span>`}<span>${esc(g.name)}</span><span class="bar"><i style="width:${(v/mx*100).toFixed(1)}%;background:${g.debt?DEBT:g.c}"></i></span><span class="n">${fM(v)}</span><span class="n m">${sh(v/T)}</span><span class="n ${c==null?'m':c>=0?'up':'dn'}">${c==null?'–':pc(c)}</span></button>`}).join('');
+}
+
+const chap=y=>`<a href="${esc(CPO[y])}" target="_blank" rel="noopener">Capital Projects Overview</a>`;
+let dgeo=null;
+function catPanel(){
+ const gs=all(),g=cur(),n=Y.length,u=S.mode==='use';
+ const V=Y.map((_,i)=>g.v(i)),Tt=Y.map((_,i)=>G().reduce((a,k)=>a+k.v(i),0)+(g.debt?SUM[i][1]:0));
+ $('#dTitle').textContent=`${g.name}, FY 2018 to FY 2027`;
+ $('#dchips').innerHTML=gs.map(k=>`<button class="chip" data-g="${k.id}" aria-pressed="${k.id===g.id}">${swatch(k)}${esc(k.name)}</button>`).join('');
+ const F=[[fM(V[n-1]),'FY 2027 adopted'],[pc(V[n-1]/V[0]-1,0),`since FY 2018 (${V[n-1]>=V[0]?'+':'−'}${fM(Math.abs(V[n-1]-V[0]))})`],[((V[n-1]/V[0])**(1/9)*100-100).toFixed(1)+'%','average yearly growth'],[sh(V[n-1]/Tt[n-1]),`of ${g.debt?'the total capital program':'capital construction'} in FY 2027 (${sh(V[0]/Tt[0])} in FY 2018)`]];
+ $('#dfigs').innerHTML=F.map(([v,l])=>`<div class="fg"><b>${v}</b><span>${l}</span></div>`).join('');
+ $('#dnote').textContent=g.note;
+ const i=yi(S.year),pt=g.parts?g.parts(i).filter(p=>p[1]>0):[];
+ $('#pTitle').textContent=pt.length?`Inside ${g.short.toLowerCase()} in FY ${S.year}`:'';
+ $('#parts').innerHTML=pt.map(([nm,v])=>`<li><span>${esc(nm)}</span><b>${fM(v)}</b></li>`).join('');
+ $('#chap').innerHTML=`Read the FY ${S.year} chapter: ${chap(S.year)}`;
+ $('#dtab').innerHTML=`<thead><tr><th>Fiscal year</th><th class="n">Amount</th><th class="n">Change</th><th class="n">Share</th><th>Budget chapter (PDF)</th></tr></thead><tbody>`+Y.map((yr,k)=>[yr,k]).reverse().map(([yr,k])=>`<tr class="${yr===S.year?'on':''}"><td>FY ${yr}</td><td class="n">${fM(V[k])}</td><td class="n ${k&&V[k]>=V[k-1]?'up':k?'dn':''}">${k&&V[k-1]>0?pc(V[k]/V[k-1]-1):'–'}</td><td class="n">${sh(V[k]/Tt[k])}</td><td>${chap(yr)}</td></tr>`).join('')+'</tbody>';
+ drawCat();
+}
+function drawCat(){
+ const s=$('#dsvg'),W=s.clientWidth,H=s.clientHeight;if(!W)return;
+ const g=cur(),n=Y.length,small=W<520,m={l:small?44:54,r:8,t:22,b:28},iw=W-m.l-m.r,ih=H-m.t-m.b;
+ const names=g.parts?g.parts(0).map(p=>p[0]):[],cols=g.debt?[DEBT]:tints(g.c,names.length||1);
+ const V=Y.map((_,i)=>g.v(i)),max=nice(Math.max(...V)),st=tick(max),bw=Math.min(54,iw/n*.62),x=i=>m.l+(i+.5)*iw/n,y=v=>m.t+ih*(1-v/max);
+ let o='';for(let v=0;v<=max+1;v+=st)o+=`<line x1="${m.l}" x2="${m.l+iw}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${m.l-8}" y="${y(v)+4}" text-anchor="end">${lab(v)}</text>`;
+ Y.forEach((yr,i)=>{let c=0;const P=g.parts?g.parts(i).map(p=>p[1]):[V[i]];
+  P.forEach((v,k)=>{if(v<=0)return;const y0=y(c),y1=y(c+v);c+=v;o+=`<rect x="${x(i)-bw/2}" y="${y1}" width="${bw}" height="${Math.max(0,y0-y1-1.5)}" fill="${cols[k]}" ${yr===S.year?'':'opacity=".85"'}/>`});
+  if(yr===S.year)o+=`<rect x="${x(i)-bw/2-3}" y="${y(V[i])-3}" width="${bw+6}" height="${y(0)-y(V[i])+3}" fill="none" stroke="var(--sky)" stroke-width="2" rx="3"/>`;
+  if(!small||i===0||i===n-1||yr===S.year)o+=`<text x="${x(i)}" y="${y(V[i])-8}" text-anchor="middle" class="${yr===S.year?'k':''}">${fS(V[i])}</text>`;
+  if(!small||(n-1-i)%2===0)o+=`<text x="${x(i)}" y="${H-8}" text-anchor="middle" class="${yr===S.year?'k':''}">${small?"'"+String(yr).slice(2):'FY '+String(yr).slice(2)}</text>`});
+ s.innerHTML=o;dgeo={m,iw,n};
+ $('#dleg').innerHTML=names.length?names.map((nm,k)=>`<span><span class="sw" style="background:${cols[k]}"></span>${esc(nm)}</span>`).join(''):'';
+}
+function tipCat(e){if(!dgeo)return;const s=$('#dsvg'),r=s.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top,{m,iw,n}=dgeo;
+ const i=Math.floor((px-m.l)/(iw/n));const t=$('#dtip');if(i<0||i>=n){t.style.display='none';return}
+ const g=cur(),pt=g.parts?g.parts(i):[],cols=tints(g.c,pt.length||1);
+ t.innerHTML=`<h4><span>FY ${Y[i]}</span><span>${fM(g.v(i))}</span></h4>`+pt.map(([nm,pv],k)=>`<div class="r"><span class="sw" style="background:${cols[k]}"></span><span>${esc(nm)}</span><span class="n">${fM(pv)}</span><span class="s"></span></div>`).join('');
+ t.style.display='block';const tw=t.offsetWidth,fw=$('#dfig').clientWidth;t.style.left=(px>fw/2?Math.max(0,px-tw-14):Math.min(fw-tw,px+14))+'px';t.style.top=Math.max(0,py-t.offsetHeight-10)+'px'}
+
+function docs(){
+ const H=['Capital Projects Overview','Vol. 2 Capital &amp; other funds','Capital Improvement Program'];
+ $('#docs').innerHTML=`<thead><tr><th>Fiscal year</th>${H.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>`+Y.slice().reverse().map(y=>`<tr class="${y===S.year?'on':''}"><td><button class="yl" data-y="${y}">FY ${y}</button></td>${[CPO[y],DOCS[y][2],DOCS[y][3]].map(u=>`<td><a href="${esc(u)}" target="_blank" rel="noopener">${/\.pdf$/i.test(u)?'PDF':'County page'}</a></td>`).join('')}</tr>`).join('')+'</tbody>';
+}
+
+function compare(){
+ const A=S.ca,B=S.cb,ia=yi(A),ib=yi(B),gs=L(),V=(g,i)=>g.v(i),sp=S.mode==='use'?['capital funding','Capital funding','Project type']:['capital funding','Capital funding','Source'];
+ const opt=v=>Y.map(y=>`<option value="${y}"${y===v?' selected':''}>FY ${y}</option>`).join('');
+ $('#cA').innerHTML=opt(A);$('#cB').innerHTML=opt(B);
+ const R=gs.map(g=>{const a=V(g,ia),b=V(g,ib);return{g,a,b,d:b-a}}).sort((p,q)=>q.d-p.d);
+ const TA=R.reduce((s,r)=>s+r.a,0),TB=R.reduce((s,r)=>s+r.b,0),TD=TB-TA;
+ $('#cTitle').textContent=`FY ${A} vs. FY ${B}: ${sp[0]} ${TD>=0?'up':'down'} ${fM(Math.abs(TD))}`;
+ const F=[[fM(TA),`FY ${A} ${sp[0]}`],[fM(TB),`FY ${B} ${sp[0]}`],[(TD>=0?'+':'\u2212')+fM(Math.abs(TD)),'change in dollars'],[TA?pc(TB/TA-1):'\u2013','change in percent']];
+ $('#cfigs').innerHTML=F.map(([v,l])=>`<div class="fg"><b>${v}</b><span>${l}</span></div>`).join('');
+ const up=R.filter(r=>r.a>0).sort((p,q)=>(q.b/q.a)-(p.b/p.a))[0];
+ $('#cnote').textContent=A===B?'Pick two different years to compare.':(TD>0?`The largest share of the ${fM(TD)} increase, ${sh(R[0].d/TD)}, is in ${R[0].g.name}. ${up.g.name} grew fastest, ${pc(up.b/up.a-1,0)}.`:`${sp[1]} fell by ${fM(-TD)}; the largest drop is in ${R[R.length-1].g.name} (\u2212${fM(-R[R.length-1].d)}).`);
+ const pos=Math.max(0,...R.map(r=>r.d)),neg=Math.max(0,...R.map(r=>-r.d)),span=pos+neg||1,z=neg/span*100;
+ const bar=(d,c)=>{const w=Math.abs(d)/span*100;return`<span class="dv"><b style="left:${z}%"></b><i style="left:${d>=0?z:z-w}%;width:${w}%;background:${c}"></i></span>`};
+ $('#crows').innerHTML=`<div class="crh"><span></span><span>${sp[2]}</span><span>FY ${A}</span><span>FY ${B}</span><span>Dollar change</span><span>$ change</span><span>% change</span></div>`+R.map(r=>`<button class="crow" data-g="${r.g.id}" data-c="1">${swatch(r.g)}<span>${esc(r.g.name)}</span><span class="n" data-l="FY ${A}">${fM(r.a)}</span><span class="n" data-l="FY ${B}">${fM(r.b)}</span>${bar(r.d,r.g.debt?DEBT:r.g.c)}<span class="n ${r.d>=0?'up':'dn'}">${r.d>=0?'+':'\u2212'}${fM(Math.abs(r.d))}</span><span class="n ${r.d>=0?'up':'dn'}">${r.a>0?pc(r.d/r.a):'new'}</span></button>`).join('')+`<div class="crow t"><span></span><span>Total</span><span class="n" data-l="FY ${A}">${fM(TA)}</span><span class="n" data-l="FY ${B}">${fM(TB)}</span><span></span><span class="n">${TD>=0?'+':'\u2212'}${fM(Math.abs(TD))}</span><span class="n">${TA?pc(TD/TA):''}</span></div>`;
+}
+function setCmp(a,b){S.ca=a;S.cb=b;history.replaceState(null,'','#compare-'+a+'-'+b);render()}
+$('#cA').onchange=e=>setCmp(+e.target.value,S.cb);
+$('#cB').onchange=e=>setCmp(S.ca,+e.target.value);
+$('#cSwap').onclick=()=>setCmp(S.cb,S.ca);
+
+function render(){hero();drawMain();yearPanel();compare();catPanel();docs()}
+function setYear(y,hash){S.year=y;if(hash)history.replaceState(null,'','#fy'+y);render()}
+function setGroup(id,focus){if(S.mode==='use')S.eid=id;else S.sid=id;if(focus)S.focus=true;history.replaceState(null,'','#'+id);render()}
+function fromHash(){const h=location.hash.slice(1);let m;
+ if((m=h.match(/^compare-(\d{4})-(\d{4})$/))&&Y.includes(+m[1])&&Y.includes(+m[2])){S.ca=+m[1];S.cb=+m[2]}
+ else if((m=h.match(/^fy(\d{4})$/))&&Y.includes(+m[1]))S.year=+m[1];
+ else if(EG.some(g=>g.id===h)){S.mode='use';S.eid=h}
+ else if(SG.some(g=>g.id===h)){S.mode='src';S.sid=h}
+ else if(h===DG.id){S.eid=h;S.sid=h}}
+
+const main=$('#main');
+main.addEventListener('pointermove',tipMain);main.addEventListener('pointerleave',hideTip);
+main.addEventListener('click',e=>{if(!geo)return;const{i,b}=hit(e);S.year=Y[i];if(b){if(S.mode==='use')S.eid=b.g.id;else S.sid=b.g.id}history.replaceState(null,'','#fy'+S.year);render();$('#by-year').scrollIntoView()});
+$('#dsvg').addEventListener('pointermove',tipCat);$('#dsvg').addEventListener('pointerleave',()=>$('#dtip').style.display='none');
+$('#dsvg').addEventListener('click',e=>{if(!dgeo)return;const r=e.currentTarget.getBoundingClientRect(),i=Math.floor((e.clientX-r.left-dgeo.m.l)/(dgeo.iw/dgeo.n));if(i>=0&&i<dgeo.n)setYear(Y[i])});
+$('#mUse').onclick=()=>{S.mode='use';S.focus=false;render()};
+$('#mSrc').onclick=()=>{S.mode='src';S.focus=false;render()};
+$('#debt').onclick=()=>{S.debt=!S.debt;if(!S.debt&&S.focus&&gid()===DG.id)S.focus=false;render()};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.id==='clr'){S.focus=false;render();return}
+ if(b.dataset.y){setYear(+b.dataset.y,true);if(b.classList.contains('yl'))$('#by-year').scrollIntoView();return}
+ if(b.dataset.g){const inLegend=!!b.closest('#legend');if(inLegend&&S.focus&&b.dataset.g===gid()){S.focus=false;render();return}setGroup(b.dataset.g,inLegend);if(b.classList.contains('row')||b.dataset.c)$('#by-category').scrollIntoView()}});
+window.addEventListener('hashchange',()=>{fromHash();render()});
+const ro=new ResizeObserver(()=>{drawMain();drawCat()});ro.observe($('#mfig'));ro.observe($('#dfig'));
+const retheme=()=>{paint();render()};matchMedia('(prefers-color-scheme: dark)').addEventListener('change',retheme);
+const tmo=new MutationObserver(retheme);tmo.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+fromHash();render();
+}
+</script>
+</body>
+</html>
