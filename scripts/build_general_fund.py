@@ -1,4 +1,4 @@
-"""Builds site/index.html (General Fund page) from data/general_fund.py and the template."""
+"""Builds docs/index.html (General Fund page) from data/general_fund.py and the template."""
 import json,sys
 from pathlib import Path
 ROOT=Path(__file__).resolve().parent.parent
@@ -58,5 +58,5 @@ out={"Y":Y,"RC":R_CATS,"R":{y:receipts[y]['vals'] for y in Y},"D":D,
  "DOCS":docs,"CH":CH}
 s=json.dumps(out,separators=(',',':'),ensure_ascii=False)
 t=(ROOT/'src'/'general_fund.template.html').read_text()
-(ROOT/'site'/'index.html').write_text(t.replace('/*DATA*/null',s))
+(ROOT/'docs'/'index.html').write_text(t.replace('/*DATA*/null',s))
 

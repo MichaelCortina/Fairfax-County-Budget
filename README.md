@@ -4,8 +4,8 @@ An independent website that breaks down Fairfax County, Virginia's adopted budge
 
 The site has two pages:
 
-- **General Fund** (`site/index.html`): spending by program area and revenue by source, a breakdown for each year, ten-year trends by department, a two-year comparison tool, and links to each year's budget volumes and department chapters.
-- **Capital budget** (`site/capital.html`): the capital construction program by project type and by funding source, with optional debt service, plus the same year, category and comparison views.
+- **General Fund** (`docs/index.html`): spending by program area and revenue by source, a breakdown for each year, ten-year trends by department, a two-year comparison tool, and links to each year's budget volumes and department chapters.
+- **Capital budget** (`docs/capital.html`): the capital construction program by project type and by funding source, with optional debt service, plus the same year, category and comparison views.
 
 Both pages are self-contained HTML files with no build-time dependencies in the browser. They follow the viewer's light or dark system setting.
 
@@ -20,11 +20,12 @@ src/
   general_fund.template.html   Template for the General Fund page
   capital.template.html        Template for the capital page (shares the General Fund page's styles)
 scripts/
-  build_general_fund.py   Builds site/index.html, including document and chapter links
-  build_site.py           Builds both pages (runs build_general_fund.py first)
+  build_general_fund.py   Builds docs/index.html, including document and chapter links
+  build_site.py           Builds both pages into docs/ (runs build_general_fund.py first)
   export_csv.py           Writes data/csv/general_fund.csv and data/csv/capital.csv
-site/
-  index.html, capital.html   The built website
+docs/
+  index.html, capital.html   The built website, served by GitHub Pages
+  .nojekyll                  Tells GitHub Pages to serve the files as they are
 ```
 
 ## Building
@@ -36,9 +37,19 @@ python3 scripts/build_site.py
 python3 scripts/export_csv.py
 ```
 
-The built pages in `site/` can be hosted as static files anywhere. They load one font from Google Fonts.
+The built pages in `docs/` can be hosted as static files anywhere. They load one font from Google Fonts.
 
 To check that the data adds up, run `python3 data/general_fund.py` and `python3 data/capital.py`. Each prints the difference between the category sums and the county's published totals for every year, which should all be 0.
+
+## Publishing with GitHub Pages
+
+The site is published from the `docs/` folder of the `main` branch:
+
+1. On GitHub, open the repository's **Settings > Pages**.
+2. Under **Build and deployment**, set **Source** to **Deploy from a branch**, then choose the **main** branch and the **/docs** folder, and select **Save**.
+3. After a minute or two the site is live at https://michaelcortina.github.io/Fairfax-County-Budget/.
+
+To update the site, change the data or templates, run `python3 scripts/build_site.py`, and commit and push the rebuilt files in `docs/`. GitHub Pages republishes on every push to `main`.
 
 ## Sources
 
@@ -61,4 +72,4 @@ All figures are adopted budgets from Fairfax County's Adopted Budget Plans, not 
 1. Add the year's figures to `data/general_fund.py` and `data/capital.py`, and run both files to check the sums.
 2. Add the year's document and chapter links in `scripts/build_general_fund.py` and the Capital Projects Overview link in `data/capital.py`.
 3. Extend the year ranges (`range(2018, 2028)`) in the scripts.
-4. Rebuild with `python3 scripts/build_site.py`.
+4. Rebuild with `python3 scripts/build_site.py`, then commit and push `docs/`.
